@@ -23,6 +23,6 @@
   },
   "homepage": "https://github.com/NexaDuo/nexaduo.github.io#readme",
   "devDependencies": {
-    "playwright": "^1.59.1"
+    "playwright": "^1.65.1"
   }
 }
