@@ -468,44 +468,32 @@ await perf.close();
 console.log('\n🌐 I18N (EN + PT-BR)');
 console.log('─'.repeat(40));
 
-// (1) An en-US browser context loads in English
+// (1) The root is statically pt-BR (data-lang-fixed="pt"): even an en-US browser sees Portuguese there,
+// so hreflang, JSON-LD and what is on screen agree. English lives at /en/.
 const enCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
 const enPage = await enCtx.newPage();
 await enPage.goto(BASE, { waitUntil: 'networkidle' });
 
 let htmlLang = await enPage.evaluate(() => document.documentElement.lang);
-assert(htmlLang === 'en', `en-US visitor auto-detects English (<html lang="${htmlLang}">)`);
-
+assert(htmlLang === 'pt-BR', `Root stays pt-BR for an en-US browser (<html lang="${htmlLang}">)`);
 let firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'How it works', `Nav rendered in EN (first link "${firstLink}")`);
+assert(firstLink === 'Como funciona', `Root nav rendered in PT for en-US browser (first link "${firstLink}")`);
+assert((await enPage.title()).startsWith('NexaDuo - Agentes constroem'), 'Root <title> is PT for en-US browser');
 
-let enPressed = await enPage.locator('.lang-btn[data-lang="en"]').getAttribute('aria-pressed');
-assert(enPressed === 'true', 'EN selector marked active for en-US visitor');
-
+// (2) The EN toggle goes to /en/ (static English); the PT toggle there goes back to /.
+await Promise.all([enPage.waitForURL(u => new URL(u).pathname === '/en/'), enPage.locator('.lang-btn[data-lang="en"]').click()]);
+await enPage.waitForLoadState('networkidle');
+htmlLang = await enPage.evaluate(() => document.documentElement.lang);
+assert(htmlLang === 'en', `EN toggle navigates to /en/ (<html lang="${htmlLang}">)`);
+firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
+assert(firstLink === 'How it works', `/en/ nav rendered in EN (first link "${firstLink}")`);
 const enTitle = await enPage.title();
-assert(enTitle === 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.', `<title> translated to EN ("${enTitle}")`);
-
-// (2) Clicking the toggle switches to PT-BR and updates <html lang> (no reload)
-await enPage.locator('.lang-btn[data-lang="pt"]').click();
-await enPage.waitForTimeout(100);
-
+assert(enTitle === 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.', `/en/ <title> is EN ("${enTitle}")`);
+assert(await enPage.locator('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'true', 'EN selector marked active on /en/');
+await Promise.all([enPage.waitForURL(u => new URL(u).pathname === '/'), enPage.locator('.lang-btn[data-lang="pt"]').click()]);
+await enPage.waitForLoadState('networkidle');
 htmlLang = await enPage.evaluate(() => document.documentElement.lang);
-assert(htmlLang === 'pt-BR', `Toggle switches <html lang> to pt-BR ("${htmlLang}")`);
-
-firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'Como funciona', `Content switched to PT instantly without reload ("${firstLink}")`);
-
-// (3) Reload preserves the manual choice via localStorage (over auto-detection)
-await enPage.reload({ waitUntil: 'networkidle' });
-
-htmlLang = await enPage.evaluate(() => document.documentElement.lang);
-assert(htmlLang === 'pt-BR', 'Manual PT choice persists after reload (localStorage beats en-US detection)');
-
-const stored = await enPage.evaluate(() => localStorage.getItem('nexaduo-lang'));
-assert(stored === 'pt', `Choice persisted in localStorage ("${stored}")`);
-
-firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'Como funciona', `PT content restored after reload ("${firstLink}")`);
+assert(htmlLang === 'pt-BR', `PT toggle on /en/ returns to / (<html lang="${htmlLang}">)`);
 await enCtx.close();
 
 // (4) An unknown locale falls back to PT-BR
@@ -618,9 +606,9 @@ assert(rmOpacity === '1', `Flow steps are visible under prefers-reduced-motion (
 await rmCtx.close();
 
 // Small phones: no horizontal overflow at 360px in either language.
-for (const locale of ['pt-BR', 'en-US']) {
+for (const [locale, path] of [['pt-BR', '/'], ['en-US', '/en/']]) {
     const sm = await browser.newPage({ viewport: { width: 360, height: 740 }, locale });
-    await sm.goto(BASE, { waitUntil: 'networkidle' });
+    await sm.goto(BASE + path, { waitUntil: 'networkidle' });
     const sw = await sm.evaluate(() => document.documentElement.scrollWidth);
     assert(sw <= 360, `No horizontal overflow at 360px (${locale}, scrollWidth ${sw})`);
     await sm.close();
@@ -633,9 +621,10 @@ console.log('\n🤖 SEO / GEO');
 console.log('─'.repeat(40));
 
 // Generated pages must be in sync with i18n.js (node scripts/build-pages.mjs).
-let buildOk = true;
-try { execFileSync('node', [join(ROOT, 'scripts', 'build-pages.mjs'), '--check'], { stdio: 'pipe' }); } catch { buildOk = false; }
-assert(buildOk, 'index.html (pt static text, JSON-LD) and en/index.html are in sync with i18n.js');
+let buildOk = true, buildErr = '';
+try { execFileSync('node', [join(ROOT, 'scripts', 'build-pages.mjs'), '--check'], { stdio: 'pipe' }); } catch (e) { buildOk = false; buildErr = String(e.stderr || e.message).trim(); }
+assert(buildOk, `Generated pages are in sync with i18n.js${buildOk ? '' : ': ' + buildErr}`);
+if (!buildOk) console.log(buildErr);
 
 const getText = async (path) => { const r = await fetch(BASE + path); return { status: r.status, body: await r.text() }; };
 const ptRaw = (await getText('/')).body;
@@ -726,6 +715,25 @@ assert((await fxp.locator('.hero-title').innerText()).includes('Agents build'), 
 await Promise.all([fxp.waitForURL(u => new URL(u).pathname === '/'), fxp.locator('.lang-btn[data-lang="pt"]').click()]);
 assert(new URL(fxp.url()).pathname === '/', 'PT toggle on /en/ navigates to /');
 await fx.close();
+
+// Review findings: static root language, keywords per language, privacy lists Clarity, no personal e-mail in
+// JSON-LD, no dates in the future (sitemap lastmod, asset version).
+assert(/<html lang="pt-BR" data-lang-fixed="pt">/.test(ptRaw), 'Root is statically fixed to pt-BR');
+assert(/name="keywords"[^>]*content="[^"]*software factory, AI agents/.test(enRaw), '/en/ meta keywords are in English');
+assert(!/agentes de IA/.test(enRaw.match(/name="keywords"[\s\S]*?>/)[0]), '/en/ meta keywords have no Portuguese');
+assert(!/alexandre@nexaduo\.com/.test(ptRaw.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)[0]), 'JSON-LD does not expose the personal e-mail');
+const today = new Date().toISOString().slice(0, 10);
+const lastmods = [...sm.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
+assert(lastmods.length === 4 && lastmods.every(d => d <= today), `sitemap lastmod dates are not in the future (${lastmods.join(', ')} <= ${today})`);
+const versions = [...new Set((ptRaw + enRaw).match(/\?v=(\d{8})[a-z]*/g).map(v => v.slice(3, 11)))];
+assert(versions.every(v => `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)}` <= today), `Asset version is not a future date (${versions.join(', ')})`);
+const privacyRaw = (await getText('/privacy-policy/')).body;
+assert(/Microsoft Clarity/.test(privacyRaw), 'Privacy policy (pt, static) cites Microsoft Clarity');
+const privDict = await browser.newPage();
+await privDict.goto(BASE + '/privacy-policy/', { waitUntil: 'networkidle' });
+const privEn = await privDict.evaluate(() => window.NexaDuoI18n.dict.en['privacy.p_4']);
+assert(/Microsoft Clarity/.test(privEn) && /heatmaps/.test(privEn) && /Google Analytics/.test(privEn), 'Privacy policy (en) cites Microsoft Clarity next to Google Analytics');
+await privDict.close();
 
 // Legal pages: nav links resolve to sections that exist on the home page (nav.projects regression).
 for (const path of ['/privacy-policy/', '/terms-of-service/']) {

@@ -56,6 +56,11 @@
             'og.description': 'Software feito por agentes, com gates de segurança e revisão e um engenheiro sênior responsável. Prova no ar: Vaelo, mARC e Audio Blackbox.',
             'og.image': 'https://nexaduo.com/assets/og-pt.png',
             'og.image_alt': 'NexaDuo: Agentes constroem, o gate decide, um engenheiro sênior assina.',
+            'meta.keywords': 'software factory, agentes de IA, desenvolvimento de software, engenharia de plataforma, gates de segurança, NexaDuo',
+            'og.card1': 'Agentes constroem,',
+            'og.card2': 'o gate decide,',
+            'og.card3': 'um engenheiro sênior assina.',
+            'og.card_sub': 'Fábrica de software com agentes de IA · Porto Alegre, RS',
 
             // Home - hero
             'hero.badge': 'Inovação &amp; Tecnologia',
@@ -177,7 +182,7 @@
 
             // Home - FAQ
             'faq.title': 'Perguntas frequentes',
-            'faq.desc': 'Respostas diretas, para quem está avaliando a NexaDuo.',
+            'faq.desc': 'Respostas diretas para quem está avaliando a NexaDuo.',
             'faq.q1': 'O que a NexaDuo faz?',
             'faq.a1': 'A NexaDuo é uma fábrica de software com agentes de IA, de Porto Alegre, RS. Construímos apps e produtos com um time de agentes, ou instalamos agentes, gates, CI e revisão no time de engenharia do cliente.',
             'faq.q2': 'Como funciona a revisão do código feito por agentes?',
@@ -188,7 +193,7 @@
             'faq.a4': 'Na seção de números: o Audio Blackbox foi do primeiro commit ao pedido de produção na Google Play em 27 dias, o Vaelo está no ar na web e na Google Play, e o mARC é um repositório público no GitHub com gate obrigatório de segurança e revisão.',
             'faq.q5': 'O código fica comigo?',
             'faq.a5': 'Sim. Nos dois casos, o código, o harness e a documentação ficam com o cliente.',
-            'faq.q6': 'Vocês desenvolvem app com IA para quem não tem time de engenharia?',
+            'faq.q6': 'Vocês constroem apps com agentes de IA para quem não tem time de engenharia?',
             'faq.a6': 'Sim. Para founders e PMEs, a oferta A constrói o app ou produto com escopo fechado, definido em conversa. Não há preço de tabela: escreva para contato@nexaduo.com.',
 
             // Home - contact
@@ -211,6 +216,7 @@
             'privacy.meta_title': 'Política de Privacidade - NexaDuo',
             'privacy.meta_description': 'Política de Privacidade da NexaDuo. Saiba como coletamos, usamos e protegemos suas informações.',
             'privacy.h1': 'Política de Privacidade',
+            'privacy.updated': 'Última atualização: dezembro de 2026',
             'privacy.intro': 'A NexaDuo ("nós", "nosso") está comprometida com a proteção da sua privacidade. Esta política descreve como coletamos, usamos e protegemos as informações obtidas por meio do nosso site <strong>nexaduo.com</strong>.',
             'privacy.h2_1': '1. Informações que coletamos',
             'privacy.p_1': 'Coletamos informações que você nos fornece diretamente, como nome e e-mail ao entrar em contato, e informações coletadas automaticamente, como dados de navegação, endereço IP e tipo de dispositivo.',
@@ -223,7 +229,7 @@
             'privacy.h2_3': '3. Compartilhamento de informações',
             'privacy.p_3': 'Não vendemos nem compartilhamos seus dados pessoais com terceiros para fins comerciais. Podemos compartilhar informações com prestadores de serviços tecnológicos estritamente necessários para a operação do site e dos nossos serviços, mediante acordos de confidencialidade.',
             'privacy.h2_4': '4. Serviços de terceiros',
-            'privacy.p_4': 'Nosso site utiliza ferramentas de terceiros para análise e infraestrutura, incluindo serviços da <strong>Google LLC</strong> (Google Cloud, Google Fonts e Google Analytics). O uso dessas ferramentas é regido pelas respectivas políticas de privacidade do Google, disponíveis em <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.',
+            'privacy.p_4': 'Nosso site utiliza ferramentas de terceiros para análise e infraestrutura, incluindo serviços da <strong>Google LLC</strong> (Google Cloud, Google Fonts e Google Analytics) e o <strong>Microsoft Clarity</strong>, da Microsoft Corporation, que registra dados de sessão e mapas de interação (cliques, rolagem e movimento do cursor) para análise de uso. O uso dessas ferramentas é regido pelas respectivas políticas de privacidade, como a do Google, disponível em <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>, e a da Microsoft, disponível em <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">privacy.microsoft.com</a>.',
             'privacy.h2_5': '5. Cookies',
             'privacy.p_5': 'Utilizamos cookies e tecnologias semelhantes para melhorar a navegação e analisar o uso do site. Você pode configurar seu navegador para recusar cookies, mas isso pode afetar algumas funcionalidades do site.',
             'privacy.h2_6': '6. Seus direitos (LGPD)',
@@ -294,6 +300,11 @@
             'og.description': 'Software built by agents, with security and review gates and an accountable senior engineer. Live proof: Vaelo, mARC and Audio Blackbox.',
             'og.image': 'https://nexaduo.com/assets/og-en.png',
             'og.image_alt': 'NexaDuo: Agents build. Gates decide. A senior engineer signs off.',
+            'meta.keywords': 'software factory, AI agents, software development, platform engineering, security gates, NexaDuo',
+            'og.card1': 'Agents build.',
+            'og.card2': 'Gates decide.',
+            'og.card3': 'A senior engineer signs off.',
+            'og.card_sub': 'A software factory run by AI agents · Porto Alegre, Brazil',
 
             // Home - hero
             'hero.badge': 'Innovation &amp; Technology',
@@ -426,7 +437,7 @@
             'faq.a4': 'In the numbers section: Audio Blackbox went from first commit to a production request on Google Play in 27 days, Vaelo is live on the web and Google Play, and mARC is a public GitHub repository with a mandatory security and review gate.',
             'faq.q5': 'Does the code stay with me?',
             'faq.a5': 'Yes. In both offers, the code, the harness and the docs stay with the client.',
-            'faq.q6': 'Do you build AI-assisted apps for people without an engineering team?',
+            'faq.q6': 'Do you build apps with AI agents for people without an engineering team?',
             'faq.a6': 'Yes. For founders and small businesses, offer A builds the app or product with a fixed scope, defined in a conversation. There is no list price: write to contato@nexaduo.com.',
 
             // Home - contact
@@ -449,6 +460,7 @@
             'privacy.meta_title': 'Privacy Policy - NexaDuo',
             'privacy.meta_description': 'NexaDuo Privacy Policy. Learn how we collect, use, and protect your information.',
             'privacy.h1': 'Privacy Policy',
+            'privacy.updated': 'Last updated: December 2026',
             'privacy.intro': 'NexaDuo ("we", "our") is committed to protecting your privacy. This policy describes how we collect, use, and protect the information obtained through our website <strong>nexaduo.com</strong>.',
             'privacy.h2_1': '1. Information we collect',
             'privacy.p_1': 'We collect information you provide directly, such as name and email when contacting us, and information collected automatically, such as browsing data, IP address, and device type.',
@@ -461,7 +473,7 @@
             'privacy.h2_3': '3. Sharing of information',
             'privacy.p_3': 'We do not sell or share your personal data with third parties for commercial purposes. We may share information with technology service providers strictly necessary for the operation of the site and our services, under confidentiality agreements.',
             'privacy.h2_4': '4. Third-party services',
-            'privacy.p_4': 'Our site uses third-party tools for analytics and infrastructure, including services from <strong>Google LLC</strong> (Google Cloud, Google Fonts, and Google Analytics). The use of these tools is governed by Google\'s respective privacy policies, available at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.',
+            'privacy.p_4': 'Our site uses third-party tools for analytics and infrastructure, including services from <strong>Google LLC</strong> (Google Cloud, Google Fonts, and Google Analytics) and <strong>Microsoft Clarity</strong>, from Microsoft Corporation, which records session data and interaction heatmaps (clicks, scrolling, and cursor movement) for usage analysis. The use of these tools is governed by their respective privacy policies, such as Google\'s, available at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>, and Microsoft\'s, available at <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">privacy.microsoft.com</a>.',
             'privacy.h2_5': '5. Cookies',
             'privacy.p_5': 'We use cookies and similar technologies to improve navigation and analyze site usage. You can configure your browser to refuse cookies, but this may affect some site features.',
             'privacy.h2_6': '6. Your rights (LGPD)',
@@ -592,9 +604,8 @@
                 var target = btn.getAttribute('data-lang');
                 var fixed = fixedLang();
                 if (fixed && target !== fixed) {
-                    // Statically translated page: persist the choice and go to the default (pt-BR) page.
-                    setLanguage(target, true);
-                    window.location.assign('/');
+                    // Statically translated pages: / is pt-BR and /en/ is English.
+                    window.location.assign(target === 'en' ? '/en/' : '/');
                     return;
                 }
                 setLanguage(target, true);

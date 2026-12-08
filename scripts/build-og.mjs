@@ -1,19 +1,22 @@
 // Renders assets/og-pt.png and assets/og-en.png (1200x630) with Playwright.
 // Usage: node scripts/build-og.mjs
 import { chromium } from 'playwright';
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync } from 'fs';
+import { loadDict } from './load-dict.mjs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 const logo = 'data:image/png;base64,' + readFileSync(join(ROOT, 'assets', 'logo.png')).toString('base64');
-const fallbackChrome = '/home/ubuntu-24/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome';
-const executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH || (existsSync(fallbackChrome) ? fallbackChrome : undefined);
+// Optional: PLAYWRIGHT_EXECUTABLE_PATH to use a specific Chromium, PLAYWRIGHT_NO_SANDBOX=1 in sandboxed CI/containers.
+const executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined;
+const args = process.env.PLAYWRIGHT_NO_SANDBOX === '1' ? ['--no-sandbox'] : [];
 
-const CARDS = {
-    pt: { a: 'Agentes constroem,', b: 'o gate decide,', c: 'um engenheiro sênior assina.', sub: 'Fábrica de software com agentes de IA · Porto Alegre, RS' },
-    en: { a: 'Agents build.', b: 'Gates decide.', c: 'A senior engineer signs off.', sub: 'A software factory run by AI agents · Porto Alegre, Brazil' },
-};
+// Card text comes from the i18n dictionary (og.card1..3, og.card_sub), the single source of copy.
+const DICT = loadDict();
+const CARDS = Object.fromEntries(['pt', 'en'].map((l) => [l, {
+    a: DICT[l]['og.card1'], b: DICT[l]['og.card2'], c: DICT[l]['og.card3'], sub: DICT[l]['og.card_sub'],
+}]));
 
 const page = (t) => `<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -33,7 +36,7 @@ h1 .hl{color:#a5b4fc}
 <div class="row"><div class="sub">${t.sub}</div><div class="url">nexaduo.com</div></div>
 </body></html>`;
 
-const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
+const browser = await chromium.launch({ executablePath, args });
 for (const [lang, t] of Object.entries(CARDS)) {
     const p = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await p.setContent(page(t));

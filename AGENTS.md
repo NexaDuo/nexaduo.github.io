@@ -26,8 +26,10 @@ what is NOT obvious from reading the repo.
   `llms.txt` (keep numbers and links in sync with the proof section).
 
 ## Constraints
-- Pure client-side static: no runtime external libs. CSP posture relies on the
-  only external origin being the CDN used for fonts — do not add script/CDN hosts.
+- Pure client-side static: no runtime external libs. External origins that
+  exist today: Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), Font Awesome
+  (`cdnjs.cloudflare.com`) and Microsoft Clarity (`www.clarity.ms`). Do not add script/CDN
+  hosts beyond these, and keep the privacy policy in sync with any analytics tool.
 - Reproducibility: every change in versioned HTML/CSS/JS; no manual drift.
 - Respect `prefers-reduced-motion` (block in `styles.css`).
 - i18n safety: only static dictionary strings may reach `innerHTML`; never pipe

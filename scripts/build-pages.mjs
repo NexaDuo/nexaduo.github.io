@@ -1,28 +1,18 @@
 // Generates the static parts of the home page from the i18n dictionary in i18n.js:
 //   - index.html: pt-BR static text (identical to DICT.pt) and the JSON-LD block
 //   - en/index.html: full static English page (crawlers and LLMs do not run i18n.js)
+//   - privacy-policy/ and terms-of-service/: pt-BR static text kept identical to DICT.pt
 // Usage: node scripts/build-pages.mjs [--check]   (--check fails if files are out of date)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
-import vm from 'vm';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 const check = process.argv.includes('--check');
 
-const ctx = vm.createContext({
-    navigator: { language: 'pt-BR' },
-    localStorage: { getItem: () => null, setItem() {} },
-    document: {
-        readyState: 'complete',
-        querySelectorAll: () => [],
-        addEventListener() {},
-        documentElement: { lang: '', getAttribute: () => null },
-    },
-});
-ctx.window = ctx;
-vm.runInContext(readFileSync(join(ROOT, 'i18n.js'), 'utf8'), ctx);
-const DICT = ctx.NexaDuoI18n.dict;
+import { loadDict } from './load-dict.mjs';
+
+const DICT = loadDict();
 
 const attrEsc = (v) => v.replace(/"/g, '&quot;');
 
@@ -77,7 +67,7 @@ function jsonLd(lang) {
         '@id': 'https://nexaduo.com/#alexandre',
         name: 'Alexandre Machado',
         jobTitle: strip(d['contact.person_role']),
-        email: 'alexandre@nexaduo.com',
+        email: 'contato@nexaduo.com',
         image: 'https://nexaduo.com/assets/alexandre.jpeg',
         worksFor: { '@id': 'https://nexaduo.com/#org' },
         sameAs: ['https://www.linkedin.com/in/alexandre~machado/'],
@@ -150,15 +140,18 @@ function mustReplace(html, a, b) {
 }
 let en = setJsonLd(pt, 'en');
 en = applyDict(en, DICT.en);
-en = mustReplace(en, '<html lang="pt-BR">', '<html lang="en" data-lang-fixed="en">');
+en = mustReplace(en, '<html lang="pt-BR" data-lang-fixed="pt">', '<html lang="en" data-lang-fixed="en">');
 en = mustReplace(en, '<link rel="canonical" href="https://nexaduo.com/">', '<link rel="canonical" href="https://nexaduo.com/en/">');
 en = mustReplace(en, '<meta property="og:url" content="https://nexaduo.com/">', '<meta property="og:url" content="https://nexaduo.com/en/">');
 en = mustReplace(en, '<meta property="og:locale" content="pt_BR">', '<meta property="og:locale" content="en_US">');
 en = mustReplace(en, '<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="pt_BR">');
 en = en.replace(/(src|srcset|href)="(assets\/|styles\.css|i18n\.js|script\.js)/g, '$1="/$2');
-en = en.replace(/<a href="#home" class="skip-link"/, '<a href="#home" class="skip-link"');
 
-const targets = [[join(ROOT, 'index.html'), pt], [join(ROOT, 'en', 'index.html'), en]];
+const legal = ['privacy-policy', 'terms-of-service'].map((d) => {
+    const f = join(ROOT, d, 'index.html');
+    return [f, applyDict(readFileSync(f, 'utf8'), DICT.pt)];
+});
+const targets = [[join(ROOT, 'index.html'), pt], [join(ROOT, 'en', 'index.html'), en], ...legal];
 let stale = false;
 for (const [file, content] of targets) {
     const current = existsSync(file) ? readFileSync(file, 'utf8') : null;
