@@ -54,6 +54,8 @@
             'meta.title': 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina',
             'meta.description': 'Agentes constroem, o gate decide, um engenheiro sênior assina. Construímos seu app com um time de agentes de IA ou instalamos gates, CI e revisão no seu time.',
             'og.description': 'Software feito por agentes, com gates de segurança e revisão e um engenheiro sênior responsável. Prova no ar: Vaelo, mARC e Audio Blackbox.',
+            'og.image': 'https://nexaduo.com/assets/og-pt.png',
+            'og.image_alt': 'NexaDuo: Agentes constroem, o gate decide, um engenheiro sênior assina.',
 
             // Home - hero
             'hero.badge': 'Inovação &amp; Tecnologia',
@@ -173,6 +175,22 @@
             'pub.item3.tag': 'Engenharia',
             'pub.item3.desc': 'Publicado no blog de engenharia da Warren Brasil sobre organização de times técnicos, proteção de foco e triagem de incidentes em escala.',
 
+            // Home - FAQ
+            'faq.title': 'Perguntas frequentes',
+            'faq.desc': 'Respostas diretas, para quem está avaliando a NexaDuo.',
+            'faq.q1': 'O que a NexaDuo faz?',
+            'faq.a1': 'A NexaDuo é uma fábrica de software com agentes de IA, de Porto Alegre, RS. Construímos apps e produtos com um time de agentes, ou instalamos agentes, gates, CI e revisão no time de engenharia do cliente.',
+            'faq.q2': 'Como funciona a revisão do código feito por agentes?',
+            'faq.a2': 'Depois que o agente implementa, os gates avaliam o resultado: segurança (@sec), revisão (@rev), testes e CI. Eles são independentes de quem escreveu o código e os achados ficam registrados. Só o que passa nos gates segue para o deploy.',
+            'faq.q3': 'Quem responde pela entrega?',
+            'faq.a3': 'Um engenheiro sênior, Alexandre Machado, fundador da NexaDuo. As decisões de produto e de risco chegam a ele como issue no GitHub.',
+            'faq.q4': 'Onde posso conferir que isso funciona?',
+            'faq.a4': 'Na seção de números: o Audio Blackbox foi do primeiro commit ao pedido de produção na Google Play em 27 dias, o Vaelo está no ar na web e na Google Play, e o mARC é um repositório público no GitHub com gate obrigatório de segurança e revisão.',
+            'faq.q5': 'O código fica comigo?',
+            'faq.a5': 'Sim. Nos dois casos, o código, o harness e a documentação ficam com o cliente.',
+            'faq.q6': 'Vocês desenvolvem app com IA para quem não tem time de engenharia?',
+            'faq.a6': 'Sim. Para founders e PMEs, a oferta A constrói o app ou produto com escopo fechado, definido em conversa. Não há preço de tabela: escreva para contato@nexaduo.com.',
+
             // Home - contact
             'contact.tag': 'Contato',
             'contact.title': 'Vamos conversar sobre seu projeto',
@@ -274,6 +292,8 @@
             'meta.title': 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.',
             'meta.description': 'Agents build, gates decide, a senior engineer signs off. We build your app with a team of AI agents, or install gates, CI and review in your team.',
             'og.description': 'Software built by agents, with security and review gates and an accountable senior engineer. Live proof: Vaelo, mARC and Audio Blackbox.',
+            'og.image': 'https://nexaduo.com/assets/og-en.png',
+            'og.image_alt': 'NexaDuo: Agents build. Gates decide. A senior engineer signs off.',
 
             // Home - hero
             'hero.badge': 'Innovation &amp; Technology',
@@ -393,6 +413,22 @@
             'pub.item3.tag': 'Engineering',
             'pub.item3.desc': 'Published on the Warren Brazil engineering blog on technical team organization, protecting engineering focus, and scaling incident triage.',
 
+            // Home - FAQ
+            'faq.title': 'Frequently asked questions',
+            'faq.desc': 'Direct answers for anyone evaluating NexaDuo.',
+            'faq.q1': 'What does NexaDuo do?',
+            'faq.a1': 'NexaDuo is a software factory run by AI agents, based in Porto Alegre, Brazil. We build apps and products with a team of agents, or install agents, gates, CI and review in the client\'s engineering team.',
+            'faq.q2': 'How is code written by agents reviewed?',
+            'faq.a2': 'After the agent implements, the gates evaluate the result: security (@sec), review (@rev), tests and CI. They are independent of whoever wrote the code and findings are recorded. Only what passes the gates moves on to deploy.',
+            'faq.q3': 'Who is accountable for the delivery?',
+            'faq.a3': 'A senior engineer, Alexandre Machado, founder of NexaDuo. Product and risk decisions reach him as a GitHub issue.',
+            'faq.q4': 'Where can I check that this works?',
+            'faq.a4': 'In the numbers section: Audio Blackbox went from first commit to a production request on Google Play in 27 days, Vaelo is live on the web and Google Play, and mARC is a public GitHub repository with a mandatory security and review gate.',
+            'faq.q5': 'Does the code stay with me?',
+            'faq.a5': 'Yes. In both offers, the code, the harness and the docs stay with the client.',
+            'faq.q6': 'Do you build AI-assisted apps for people without an engineering team?',
+            'faq.a6': 'Yes. For founders and small businesses, offer A builds the app or product with a fixed scope, defined in a conversation. There is no list price: write to contato@nexaduo.com.',
+
             // Home - contact
             'contact.tag': 'Contact',
             'contact.title': "Let's talk about your project",
@@ -473,7 +509,14 @@
         }
     };
 
+    // A statically translated page (e.g. /en/) declares its language on <html data-lang-fixed>.
+    function fixedLang() {
+        var f = document.documentElement.getAttribute('data-lang-fixed');
+        return SUPPORTED.indexOf(f) !== -1 ? f : null;
+    }
+
     function resolveLang() {
+        if (fixedLang()) return fixedLang();
         var stored = null;
         try {
             stored = localStorage.getItem(STORAGE_KEY);
@@ -546,7 +589,15 @@
     function wireSwitch() {
         document.querySelectorAll('.lang-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                setLanguage(btn.getAttribute('data-lang'), true);
+                var target = btn.getAttribute('data-lang');
+                var fixed = fixedLang();
+                if (fixed && target !== fixed) {
+                    // Statically translated page: persist the choice and go to the default (pt-BR) page.
+                    setLanguage(target, true);
+                    window.location.assign('/');
+                    return;
+                }
+                setLanguage(target, true);
             });
         });
     }

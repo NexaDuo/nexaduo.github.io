@@ -10,7 +10,8 @@
         (function () {
             try {
                 var s = localStorage.getItem('nexaduo-lang');
-                var lang = (s === 'en' || s === 'pt') ? s
+                var fixed = document.documentElement.getAttribute('data-lang-fixed');
+                var lang = (fixed === 'en' || fixed === 'pt') ? fixed : (s === 'en' || s === 'pt') ? s
                     : ((navigator.language || navigator.userLanguage || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'pt');
                 document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
             } catch (e) { /* keep default lang */ }
@@ -27,11 +28,186 @@
         content="Software feito por agentes, com gates de segurança e revisão e um engenheiro sênior responsável. Prova no ar: Vaelo, mARC e Audio Blackbox.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nexaduo.com/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:site_name" content="NexaDuo">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" data-i18n-attr="content:og.image" content="https://nexaduo.com/assets/og-pt.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" data-i18n-attr="content:og.image_alt"
+        content="NexaDuo: Agentes constroem, o gate decide, um engenheiro sênior assina.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" data-i18n-attr="content:og.image" content="https://nexaduo.com/assets/og-pt.png">
     <meta name="twitter:title" data-i18n-attr="content:meta.title" content="NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina">
     <meta name="twitter:description" data-i18n-attr="content:og.description"
         content="Software feito por agentes, com gates de segurança e revisão e um engenheiro sênior responsável. Prova no ar: Vaelo, mARC e Audio Blackbox.">
     <link rel="canonical" href="https://nexaduo.com/">
+    <link rel="alternate" hreflang="pt-BR" href="https://nexaduo.com/">
+    <link rel="alternate" hreflang="en" href="https://nexaduo.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://nexaduo.com/">
+    <!-- jsonld:start -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://nexaduo.com/#org",
+          "name": "NexaDuo",
+          "url": "https://nexaduo.com/",
+          "logo": "https://nexaduo.com/assets/logo.png",
+          "description": "Agentes constroem, o gate decide, um engenheiro sênior assina. Construímos seu app com um time de agentes de IA ou instalamos gates, CI e revisão no seu time.",
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "CNPJ",
+            "value": "29.667.108/0001-14"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Porto Alegre",
+            "addressRegion": "RS",
+            "addressCountry": "BR"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "contato@nexaduo.com",
+            "availableLanguage": [
+              "pt-BR",
+              "en"
+            ]
+          },
+          "founder": {
+            "@id": "https://nexaduo.com/#alexandre"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/nexaduo",
+            "https://github.com/NexaDuo"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://nexaduo.com/#alexandre",
+          "name": "Alexandre Machado",
+          "jobTitle": "Fundador & Engenheiro Principal",
+          "email": "alexandre@nexaduo.com",
+          "image": "https://nexaduo.com/assets/alexandre.jpeg",
+          "worksFor": {
+            "@id": "https://nexaduo.com/#org"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/alexandre~machado/"
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexaduo.com/",
+          "url": "https://nexaduo.com/",
+          "name": "NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina",
+          "description": "Agentes constroem, o gate decide, um engenheiro sênior assina. Construímos seu app com um time de agentes de IA ou instalamos gates, CI e revisão no seu time.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "NexaDuo",
+            "url": "https://nexaduo.com/"
+          },
+          "about": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Vaelo",
+          "url": "https://vaelo.club",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web, Android",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=club.vaelo.android",
+          "description": "O app para dividir as contas da viagem, da casa ou dos amigos. Os lançamentos ficam nos aparelhos e só viajam cifrados de ponta a ponta.",
+          "publisher": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Audio Blackbox",
+          "url": "https://audioblackbox.machado.cc/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Android",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=cc.machado.audioblackbox",
+          "description": "Um gravador de áudio de memória contínua para Android que mantém uma janela rolante de áudio e salva no armazenamento apenas quando você pede.",
+          "publisher": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "mARC (Multi-Agent Relay Control)",
+          "url": "https://marc.nexaduo.com",
+          "codeRepository": "https://github.com/NexaDuo/mARC",
+          "description": "Uma equipe de agentes de IA operando como especialistas em um console estilo IRC. Construído sobre Claude Code, Google Antigravity e Copilot CLI. Automatiza o desenvolvimento de ponta a ponta com papéis definidos: @dev, @sre, @design, @sec e @rev.",
+          "author": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nexaduo.com/#faq",
+          "inLanguage": "pt-BR",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "O que a NexaDuo faz?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A NexaDuo é uma fábrica de software com agentes de IA, de Porto Alegre, RS. Construímos apps e produtos com um time de agentes, ou instalamos agentes, gates, CI e revisão no time de engenharia do cliente."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como funciona a revisão do código feito por agentes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Depois que o agente implementa, os gates avaliam o resultado: segurança (@sec), revisão (@rev), testes e CI. Eles são independentes de quem escreveu o código e os achados ficam registrados. Só o que passa nos gates segue para o deploy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quem responde pela entrega?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Um engenheiro sênior, Alexandre Machado, fundador da NexaDuo. As decisões de produto e de risco chegam a ele como issue no GitHub."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Onde posso conferir que isso funciona?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Na seção de números: o Audio Blackbox foi do primeiro commit ao pedido de produção na Google Play em 27 dias, o Vaelo está no ar na web e na Google Play, e o mARC é um repositório público no GitHub com gate obrigatório de segurança e revisão."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O código fica comigo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. Nos dois casos, o código, o harness e a documentação ficam com o cliente."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Vocês desenvolvem app com IA para quem não tem time de engenharia?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. Para founders e PMEs, a oferta A constrói o app ou produto com escopo fechado, definido em conversa. Não há preço de tabela: escreva para contato@nexaduo.com."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <!-- jsonld:end -->
 
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -476,9 +652,9 @@
     </style>
 
     <!-- Non-critical CSS -->
-    <link rel="preload" href="styles.css?v=20261208b" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="styles.css?v=20261208c" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="styles.css?v=20261208b">
+        <link rel="stylesheet" href="styles.css?v=20261208c">
     </noscript>
 
     <!-- Font Awesome -->
@@ -839,7 +1015,7 @@
 
                 <article class="product-card reveal">
                     <div class="product-card-media">
-                        <img src="assets/marc-og-image.png" alt="" loading="lazy">
+                        <img src="assets/marc-og-image.png" alt="" width="1200" height="630" loading="lazy">
                     </div>
                     <div class="product-card-body">
                         <h3 data-i18n="project.marc.title">mARC (Multi-Agent Relay Control)</h3>
@@ -889,7 +1065,7 @@
 
                     <article class="product-card product-card--lab reveal">
                         <div class="product-card-media">
-                            <img src="assets/audio-blackbox-og-image.png" alt="" loading="lazy">
+                            <img src="assets/audio-blackbox-og-image.png" alt="" width="1024" height="500" loading="lazy">
                         </div>
                         <div class="product-card-body">
                             <h4 data-i18n="project.audio_blackbox.title">Audio Blackbox</h4>
@@ -1018,6 +1194,42 @@
             </div>
         </section>
 
+        <!-- FAQ -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="faq.title">Perguntas frequentes</h2>
+                    <p class="section-desc" data-i18n="faq.desc">Respostas diretas, para quem está avaliando a NexaDuo.</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q1">O que a NexaDuo faz?</h3>
+                        <p class="faq-a" data-i18n="faq.a1">A NexaDuo é uma fábrica de software com agentes de IA, de Porto Alegre, RS. Construímos apps e produtos com um time de agentes, ou instalamos agentes, gates, CI e revisão no time de engenharia do cliente.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q2">Como funciona a revisão do código feito por agentes?</h3>
+                        <p class="faq-a" data-i18n="faq.a2">Depois que o agente implementa, os gates avaliam o resultado: segurança (@sec), revisão (@rev), testes e CI. Eles são independentes de quem escreveu o código e os achados ficam registrados. Só o que passa nos gates segue para o deploy.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q3">Quem responde pela entrega?</h3>
+                        <p class="faq-a" data-i18n="faq.a3">Um engenheiro sênior, Alexandre Machado, fundador da NexaDuo. As decisões de produto e de risco chegam a ele como issue no GitHub.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q4">Onde posso conferir que isso funciona?</h3>
+                        <p class="faq-a" data-i18n="faq.a4">Na seção de números: o Audio Blackbox foi do primeiro commit ao pedido de produção na Google Play em 27 dias, o Vaelo está no ar na web e na Google Play, e o mARC é um repositório público no GitHub com gate obrigatório de segurança e revisão.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q5">O código fica comigo?</h3>
+                        <p class="faq-a" data-i18n="faq.a5">Sim. Nos dois casos, o código, o harness e a documentação ficam com o cliente.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q6">Vocês desenvolvem app com IA para quem não tem time de engenharia?</h3>
+                        <p class="faq-a" data-i18n="faq.a6">Sim. Para founders e PMEs, a oferta A constrói o app ou produto com escopo fechado, definido em conversa. Não há preço de tabela: escreva para contato@nexaduo.com.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Contact -->
         <section id="contact" class="contact">
             <div class="container">
@@ -1121,8 +1333,8 @@
         </div>
     </footer>
 
-    <script src="i18n.js?v=20261208b" defer></script>
-    <script src="script.js?v=20261208b" defer></script>
+    <script src="i18n.js?v=20261208c" defer></script>
+    <script src="script.js?v=20261208c" defer></script>
 
     <!-- Microsoft Clarity -->
     <script type="text/javascript">

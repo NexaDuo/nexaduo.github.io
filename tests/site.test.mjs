@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import { createServer } from 'http';
 import { readFile, mkdir } from 'fs/promises';
+import { execFileSync } from 'child_process';
 import { existsSync } from 'fs';
 import { join, extname, sep } from 'path';
 import { fileURLToPath } from 'url';
@@ -13,11 +14,12 @@ const MIME = {
     '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json',
+    '.txt': 'text/plain', '.xml': 'application/xml',
 };
 
 const server = createServer(async (req, res) => {
     const path = req.url.split('?')[0];
-    const filePath = join(ROOT, path === '/' ? 'index.html' : path);
+    const filePath = join(ROOT, path.endsWith('/') ? path + 'index.html' : path);
     if (filePath !== ROOT && !filePath.startsWith(ROOT + sep)) {
         res.writeHead(403);
         return res.end();
@@ -399,7 +401,7 @@ const h1Count = await a11y.locator('h1').count();
 assert(h1Count === 1, 'Single H1 on page');
 
 const h2Count = await a11y.locator('h2').count();
-assert(h2Count === 5, `5 H2 sections: how + offers + proof + products + contact (found ${h2Count})`);
+assert(h2Count === 6, `6 H2 sections: how + offers + proof + products + faq + contact (found ${h2Count})`);
 
 // Alt text on images
 const imgsWithoutAlt = await a11y.locator('img:not([alt])').count();
@@ -622,6 +624,118 @@ for (const locale of ['pt-BR', 'en-US']) {
     const sw = await sm.evaluate(() => document.documentElement.scrollWidth);
     assert(sw <= 360, `No horizontal overflow at 360px (${locale}, scrollWidth ${sw})`);
     await sm.close();
+}
+
+// =============================================
+// SEO / GEO: static /en/, hreflang, robots, sitemap, llms.txt, JSON-LD, og:image, FAQ
+// =============================================
+console.log('\n🤖 SEO / GEO');
+console.log('─'.repeat(40));
+
+// Generated pages must be in sync with i18n.js (node scripts/build-pages.mjs).
+let buildOk = true;
+try { execFileSync('node', [join(ROOT, 'scripts', 'build-pages.mjs'), '--check'], { stdio: 'pipe' }); } catch { buildOk = false; }
+assert(buildOk, 'index.html (pt static text, JSON-LD) and en/index.html are in sync with i18n.js');
+
+const getText = async (path) => { const r = await fetch(BASE + path); return { status: r.status, body: await r.text() }; };
+const ptRaw = (await getText('/')).body;
+const enRaw = (await getText('/en/')).body;
+
+// Static English page: crawlers that do not run JS see English.
+assert(/<html lang="en" data-lang-fixed="en">/.test(enRaw), '/en/ declares lang="en" in static HTML');
+assert(enRaw.includes('<title data-i18n="meta.title">NexaDuo - Agents build. Gates decide. A senior engineer signs off.</title>'), '/en/ static <title> is English');
+assert(/How it works/.test(enRaw) && /Two ways to work with NexaDuo/.test(enRaw), '/en/ static body is English');
+assert(!/Duas formas de trabalhar|Perguntas frequentes/.test(enRaw), '/en/ static HTML has no PT body copy');
+assert(enRaw.includes('<link rel="canonical" href="https://nexaduo.com/en/">'), '/en/ canonical is self-referencing');
+assert(ptRaw.includes('<link rel="canonical" href="https://nexaduo.com/">'), '/ canonical is the root');
+for (const raw of [ptRaw, enRaw]) {
+    assert(raw.includes('hreflang="pt-BR" href="https://nexaduo.com/"') && raw.includes('hreflang="en" href="https://nexaduo.com/en/"') && raw.includes('hreflang="x-default" href="https://nexaduo.com/"'), 'hreflang pt-BR, en and x-default present');
+    assert(/twitter:card" content="summary_large_image"/.test(raw), 'twitter:card is summary_large_image');
+}
+assert(/og:image" [^>]*content="https:\/\/nexaduo.com\/assets\/og-pt.png"/.test(ptRaw), 'PT og:image points to og-pt.png');
+assert(/og:image" [^>]*content="https:\/\/nexaduo.com\/assets\/og-en.png"/.test(enRaw), 'EN og:image points to og-en.png');
+assert(!/src="assets\/|href="styles\.css|src="i18n\.js|src="script\.js/.test(enRaw), '/en/ uses root-absolute asset paths');
+
+// og:image files are 1200x630 PNGs.
+for (const f of ['og-pt.png', 'og-en.png']) {
+    const r = await fetch(`${BASE}/assets/${f}`);
+    const b = Buffer.from(await r.arrayBuffer());
+    assert(r.status === 200 && b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630, `${f} is 1200x630`);
+}
+
+// robots.txt
+const robots = await getText('/robots.txt');
+assert(robots.status === 200, 'robots.txt served');
+for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'OAI-SearchBot']) {
+    assert(new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots.body), `robots.txt explicitly allows ${bot}`);
+}
+assert(/Sitemap: https:\/\/nexaduo\.com\/sitemap\.xml/.test(robots.body), 'robots.txt points to the sitemap');
+assert(!/Disallow: \//.test(robots.body), 'robots.txt does not disallow the site');
+
+// sitemap.xml
+const sm = await getText('/sitemap.xml');
+assert(sm.status === 200 && /<urlset[^>]*sitemaps\.org/.test(sm.body), 'sitemap.xml served and well-formed urlset');
+for (const loc of ['https://nexaduo.com/', 'https://nexaduo.com/en/', 'https://nexaduo.com/privacy-policy/', 'https://nexaduo.com/terms-of-service/']) {
+    assert(new RegExp(`<loc>${loc}</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>`).test(sm.body), `sitemap has ${loc} with lastmod`);
+}
+
+// llms.txt
+const llms = await getText('/llms.txt');
+assert(llms.status === 200 && llms.body.startsWith('# NexaDuo'), 'llms.txt served and titled');
+for (const url of ['https://nexaduo.com/en/', 'https://app.vaelo.club', 'https://play.google.com/store/apps/details?id=club.vaelo.android', 'https://play.google.com/store/apps/details?id=cc.machado.audioblackbox', 'https://github.com/NexaDuo/mARC', 'contato@nexaduo.com']) {
+    assert(llms.body.includes(url), `llms.txt mentions ${url}`);
+}
+assert(!/[—–]/.test(llms.body + robots.body), 'No em/en dash in llms.txt and robots.txt');
+
+// JSON-LD: valid JSON, expected types and facts, FAQ identical to the visible text.
+for (const [label, raw, path] of [['pt', ptRaw, '/'], ['en', enRaw, '/en/']]) {
+    const blocks = [...raw.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    let ld = null, parseOk = blocks.length === 1;
+    try { ld = JSON.parse(blocks[0]); } catch { parseOk = false; }
+    assert(parseOk, `JSON-LD parses (${label})`);
+    const graph = ld ? ld['@graph'] : [];
+    const byType = (t) => graph.filter(n => n['@type'] === t);
+    const org = byType('ProfessionalService')[0];
+    assert(org && org.identifier.value === '29.667.108/0001-14' && org.address.addressLocality === 'Porto Alegre' && org.address.addressRegion === 'RS', `ProfessionalService has CNPJ and Porto Alegre address (${label})`);
+    assert(org && org.sameAs.includes('https://github.com/NexaDuo') && org.sameAs.some(u => u.includes('linkedin.com/company/nexaduo')) && org.contactPoint.email === 'contato@nexaduo.com', `Organization sameAs and contactPoint (${label})`);
+    assert(byType('Person')[0]?.name === 'Alexandre Machado' && org.founder['@id'] === byType('Person')[0]['@id'], `Person is the founder (${label})`);
+    const apps = byType('SoftwareApplication');
+    assert(apps.some(a => a.name === 'Vaelo' && a.downloadUrl.includes('id=club.vaelo.android')) && apps.some(a => a.name === 'Audio Blackbox' && a.downloadUrl.includes('id=cc.machado.audioblackbox')), `SoftwareApplication for Vaelo and Audio Blackbox with Play links (${label})`);
+    assert(byType('SoftwareSourceCode').some(c => c.codeRepository === 'https://github.com/NexaDuo/mARC'), `SoftwareSourceCode for mARC (${label})`);
+    assert(!/aggregateRating|"review"|"offers"|ratingValue/.test(JSON.stringify(ld)), `JSON-LD has no rating, review or offer (${label})`);
+    const faqNode = byType('FAQPage')[0];
+    const pg = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: label === 'pt' ? 'pt-BR' : 'en-US' });
+    await pg.goto(BASE + path, { waitUntil: 'networkidle' });
+    const visible = await pg.locator('.faq-item').evaluateAll(els => els.map(e => [e.querySelector('.faq-q').textContent.trim(), e.querySelector('.faq-a').textContent.trim()]));
+    const ldQa = faqNode.mainEntity.map(q => [q.name, q.acceptedAnswer.text]);
+    assert(visible.length === 6 && JSON.stringify(visible) === JSON.stringify(ldQa), `FAQPage JSON-LD matches visible FAQ word for word (${label})`);
+    const lang = await pg.evaluate(() => document.documentElement.lang);
+    assert(lang === (label === 'pt' ? 'pt-BR' : 'en'), `${path} renders with lang ${lang}`);
+    assert(await pg.locator('h1').count() === 1 && await pg.locator('h2').count() === 6, `Heading hierarchy on ${path}: one h1, six h2`);
+    const noDims = await pg.locator('img:not([width]):not([height])').count();
+    assert(noDims === 0, `All images on ${path} declare width and height (${noDims} without)`);
+    await pg.close();
+}
+
+// /en/ is fixed to English even for a pt-BR browser with a stored pt choice; the PT toggle goes to /.
+const fx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
+const fxp = await fx.newPage();
+await fxp.goto(BASE + '/en/', { waitUntil: 'networkidle' });
+assert(await fxp.evaluate(() => document.documentElement.lang) === 'en', '/en/ stays English for a pt-BR browser');
+assert((await fxp.locator('.hero-title').innerText()).includes('Agents build'), '/en/ hero is English for a pt-BR browser');
+await Promise.all([fxp.waitForURL(u => new URL(u).pathname === '/'), fxp.locator('.lang-btn[data-lang="pt"]').click()]);
+assert(new URL(fxp.url()).pathname === '/', 'PT toggle on /en/ navigates to /');
+await fx.close();
+
+// Legal pages: nav links resolve to sections that exist on the home page (nav.projects regression).
+for (const path of ['/privacy-policy/', '/terms-of-service/']) {
+    const lp = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
+    await lp.goto(BASE + path, { waitUntil: 'networkidle' });
+    const anchors = await lp.locator('.nav-menu a.nav-link, .footer-nav a').evaluateAll(as => as.map(a => a.getAttribute('href')).filter(h => h.startsWith('/#')));
+    const ids = await (async () => { const raw = ptRaw; return [...raw.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); })();
+    assert(anchors.length >= 4 && anchors.every(h => ids.includes(h.slice(2))), `${path} nav anchors all exist on home (${anchors.join(', ')})`);
+    assert(!(await lp.content()).includes('nav.projects'), `${path} has no undefined nav.projects key`);
+    await lp.close();
 }
 
 // =============================================

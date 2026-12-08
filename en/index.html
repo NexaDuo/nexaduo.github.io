@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" data-lang-fixed="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Resolve language as early as possible to avoid a flash of the wrong language (FOUC) -->
+    <script>
+        (function () {
+            try {
+                var s = localStorage.getItem('nexaduo-lang');
+                var fixed = document.documentElement.getAttribute('data-lang-fixed');
+                var lang = (fixed === 'en' || fixed === 'pt') ? fixed : (s === 'en' || s === 'pt') ? s
+                    : ((navigator.language || navigator.userLanguage || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'pt');
+                document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+            } catch (e) { /* keep default lang */ }
+        })();
+    </script>
+
+    <title data-i18n="meta.title">NexaDuo - Agents build. Gates decide. A senior engineer signs off.</title>
+    <meta name="description" data-i18n-attr="content:meta.description"
+        content="Agents build, gates decide, a senior engineer signs off. We build your app with a team of AI agents, or install gates, CI and review in your team.">
+    <meta name="keywords" content="software factory, agentes de IA, desenvolvimento de software, engenharia de plataforma, gates de segurança, NexaDuo">
+
+    <meta property="og:title" data-i18n-attr="content:meta.title" content="NexaDuo - Agents build. Gates decide. A senior engineer signs off.">
+    <meta property="og:description" data-i18n-attr="content:og.description"
+        content="Software built by agents, with security and review gates and an accountable senior engineer. Live proof: Vaelo, mARC and Audio Blackbox.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nexaduo.com/en/">
+    <meta property="og:site_name" content="NexaDuo">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:image" data-i18n-attr="content:og.image" content="https://nexaduo.com/assets/og-en.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" data-i18n-attr="content:og.image_alt"
+        content="NexaDuo: Agents build. Gates decide. A senior engineer signs off.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" data-i18n-attr="content:og.image" content="https://nexaduo.com/assets/og-en.png">
+    <meta name="twitter:title" data-i18n-attr="content:meta.title" content="NexaDuo - Agents build. Gates decide. A senior engineer signs off.">
+    <meta name="twitter:description" data-i18n-attr="content:og.description"
+        content="Software built by agents, with security and review gates and an accountable senior engineer. Live proof: Vaelo, mARC and Audio Blackbox.">
+    <link rel="canonical" href="https://nexaduo.com/en/">
+    <link rel="alternate" hreflang="pt-BR" href="https://nexaduo.com/">
+    <link rel="alternate" hreflang="en" href="https://nexaduo.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://nexaduo.com/">
+    <!-- jsonld:start -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://nexaduo.com/#org",
+          "name": "NexaDuo",
+          "url": "https://nexaduo.com/",
+          "logo": "https://nexaduo.com/assets/logo.png",
+          "description": "Agents build, gates decide, a senior engineer signs off. We build your app with a team of AI agents, or install gates, CI and review in your team.",
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "CNPJ",
+            "value": "29.667.108/0001-14"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Porto Alegre",
+            "addressRegion": "RS",
+            "addressCountry": "BR"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "contato@nexaduo.com",
+            "availableLanguage": [
+              "pt-BR",
+              "en"
+            ]
+          },
+          "founder": {
+            "@id": "https://nexaduo.com/#alexandre"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/nexaduo",
+            "https://github.com/NexaDuo"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://nexaduo.com/#alexandre",
+          "name": "Alexandre Machado",
+          "jobTitle": "Founder & Principal Engineer",
+          "email": "alexandre@nexaduo.com",
+          "image": "https://nexaduo.com/assets/alexandre.jpeg",
+          "worksFor": {
+            "@id": "https://nexaduo.com/#org"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/alexandre~machado/"
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexaduo.com/en/",
+          "url": "https://nexaduo.com/en/",
+          "name": "NexaDuo - Agents build. Gates decide. A senior engineer signs off.",
+          "description": "Agents build, gates decide, a senior engineer signs off. We build your app with a team of AI agents, or install gates, CI and review in your team.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "NexaDuo",
+            "url": "https://nexaduo.com/"
+          },
+          "about": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Vaelo",
+          "url": "https://vaelo.club",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web, Android",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=club.vaelo.android",
+          "description": "The app for splitting the bills of a trip, a shared home, or a night out. Entries live on your devices and only travel end-to-end encrypted.",
+          "publisher": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Audio Blackbox",
+          "url": "https://audioblackbox.machado.cc/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Android",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=cc.machado.audioblackbox",
+          "description": "A continuous memory audio recorder for Android that keeps a rolling window of audio and writes to storage only when explicitly requested.",
+          "publisher": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "mARC (Multi-Agent Relay Control)",
+          "url": "https://marc.nexaduo.com",
+          "codeRepository": "https://github.com/NexaDuo/mARC",
+          "description": "An AI agent team operating as specialists in an IRC-style console. Built on Claude Code, Google Antigravity, and Copilot CLI. Automates end-to-end development with defined @dev, @sre, @design, @sec, and @rev roles.",
+          "author": {
+            "@id": "https://nexaduo.com/#org"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nexaduo.com/en/#faq",
+          "inLanguage": "en",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What does NexaDuo do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "NexaDuo is a software factory run by AI agents, based in Porto Alegre, Brazil. We build apps and products with a team of agents, or install agents, gates, CI and review in the client's engineering team."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is code written by agents reviewed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "After the agent implements, the gates evaluate the result: security (@sec), review (@rev), tests and CI. They are independent of whoever wrote the code and findings are recorded. Only what passes the gates moves on to deploy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who is accountable for the delivery?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A senior engineer, Alexandre Machado, founder of NexaDuo. Product and risk decisions reach him as a GitHub issue."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where can I check that this works?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In the numbers section: Audio Blackbox went from first commit to a production request on Google Play in 27 days, Vaelo is live on the web and Google Play, and mARC is a public GitHub repository with a mandatory security and review gate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the code stay with me?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. In both offers, the code, the harness and the docs stay with the client."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you build AI-assisted apps for people without an engineering team?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. For founders and small businesses, offer A builds the app or product with a fixed scope, defined in a conversation. There is no list price: write to contato@nexaduo.com."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <!-- jsonld:end -->
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+    <!-- Critical CSS -->
+    <style>
+        /* Critical subset of the design tokens in styles.css. Keep these values
+           in sync with :root in styles.css so the inline critical CSS and the
+           full stylesheet do not diverge. */
+        :root {
+            --bg-primary: #030712;
+            --bg-secondary: #0f172a;
+            --surface-solid: #0f172a;
+            --accent: #4f46e5;
+            --accent-hover: #5b52f0;
+            --accent-light: #818cf8;
+            --text-primary: #f8fafc;
+            --text-body: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #7c8ba0;
+            --border: rgba(99, 102, 241, 0.12);
+            --border-hover: rgba(99, 102, 241, 0.24);
+        }
+
+        @font-face {
+            font-family: 'Inter Fallback';
+            src: local('Arial');
+            size-adjust: 107%;
+            ascent-override: 90%;
+            descent-override: 22%;
+            line-gap-override: 0%;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-color: #334155 #030712;
+            caret-color: #818cf8;
+        }
+
+        ::selection {
+            background: rgba(79, 70, 229, 0.35);
+            color: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-body);
+            background: var(--bg-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 4.6vw, 3.75rem);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+        }
+
+        h2 {
+            font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            line-height: 1.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 20px;
+            pointer-events: none;
+            transition: padding 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 8px 10px 8px 20px;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(3, 7, 18, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+            pointer-events: auto;
+            transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-brand picture {
+            display: contents;
+        }
+
+        .nav-brand img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .header .nav-brand img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .header .nav-brand span {
+            font-size: 1.125rem;
+        }
+
+        .nav-brand span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 100px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 18px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.125rem;
+            cursor: pointer;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 24px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.65);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            padding: 6px 12px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .lang-btn:hover {
+            color: #fff;
+        }
+
+        .lang-btn.active,
+        .lang-btn[aria-pressed="true"] {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 132px 0 88px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 4.6vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin-bottom: 24px;
+            color: #f8fafc;
+            text-wrap: balance;
+        }
+
+        .hero-accent {
+            color: #a5b4fc;
+        }
+
+        .hero-desc {
+            font-size: 1.125rem;
+            color: #94a3b8;
+            margin-bottom: 36px;
+            line-height: 1.7;
+            max-width: 60ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .hero-proof-bar {
+            padding-top: 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            font-size: 0.875rem;
+            color: #94a3b8;
+            letter-spacing: 0.01em;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #e2e8f0;
+            border: 1.5px solid rgba(226, 232, 240, 0.2);
+        }
+
+        .telemetry-panel {
+            background: #0b1120;
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 16px;
+            z-index: 10000;
+            padding: 8px 16px;
+            background: #4f46e5;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 16px;
+            }
+
+            .nav-container {
+                padding: 6px 8px 6px 16px;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(3, 7, 18, 0.94);
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                position: fixed;
+                inset: 0;
+                background: rgba(3, 7, 18, 0.98);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s, visibility 0.3s;
+                z-index: 999;
+                pointer-events: auto;
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            /* Keep the logo above the full-screen menu overlay (z-index 999). */
+            body.menu-open .nav-brand {
+                position: relative;
+                z-index: 1001;
+            }
+
+            .nav-link {
+                font-size: 1.25rem;
+                color: rgba(255, 255, 255, 0.85);
+                padding: 12px 32px;
+                border-radius: 12px;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 6vw, 2.75rem);
+            }
+        }
+    </style>
+
+    <!-- Non-critical CSS -->
+    <link rel="preload" href="/styles.css?v=20261208c" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="/styles.css?v=20261208c">
+    </noscript>
+
+    <!-- Font Awesome -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </noscript>
+
+    <!-- Google Fonts -->
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+    </noscript>
+
+    <meta name="clarity-site-verification" content="37e793d0-e048-4229-868a-d60d0949b61a" />
+</head>
+
+<body>
+    <a href="#home" class="skip-link" data-i18n="skip">Skip to content</a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="#home" class="nav-brand">
+                    <picture>
+                        <source srcset="/assets/logo-40.webp" type="image/webp">
+                        <img src="/assets/logo.png" alt="NexaDuo" width="36" height="36">
+                    </picture>
+                    <span>NexaDuo</span>
+                </a>
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="#how" class="nav-link" data-i18n="nav.how">How it works</a></li>
+                    <li><a href="#services" class="nav-link" data-i18n="nav.offers">Offers</a></li>
+                    <li><a href="#proof" class="nav-link" data-i18n="nav.proof">Proof</a></li>
+                    <li><a href="#products" class="nav-link" data-i18n="nav.products">Products</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="lang-switch" role="group" aria-label="Language selector"
+                        data-i18n-attr="aria-label:lang.aria">
+                        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false"
+                            aria-label="English">EN</button>
+                        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true"
+                            aria-label="Português">PT</button>
+                    </div>
+                    <a href="#contact" class="nav-cta" data-i18n="nav.cta">Get in Touch</a>
+                    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title" data-i18n="hero.title">
+                        Agents build. <span class="hero-accent">Gates decide.</span> A senior engineer signs off.
+                    </h1>
+                    <p class="hero-desc" data-i18n="hero.desc">
+                        NexaDuo is a software factory run by AI agents. Every delivery goes through security, review and test gates, and a senior engineer is accountable for it.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="mailto:contato@nexaduo.com" class="btn btn-primary btn-lg">
+                            <span data-i18n="hero.cta_primary">Talk to Alexandre</span>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </a>
+                        <a href="#how" class="btn btn-ghost btn-lg" data-i18n="hero.cta_secondary">How it works</a>
+                    </div>
+                    <p class="hero-proof-bar" data-i18n="hero.proof_strip">
+                        Porto Alegre, BR · Shipped in-house software: Vaelo, mARC and Audio Blackbox
+                    </p>
+                </div>
+
+                <div class="hero-visual">
+                    <aside class="telemetry-panel" aria-label="Especificação de Arquitetura NexaDuo">
+                        <div class="telemetry-header">
+                            <div class="telemetry-header-left">
+                                <span class="telemetry-dot" aria-hidden="true"></span>
+                                <span class="telemetry-title" data-i18n="spec.title">NEXADUO // ARCHITECTURE SPECIFICATION</span>
+                            </div>
+                            <span class="telemetry-status" data-i18n="spec.status">PRODUCTION</span>
+                        </div>
+                        <dl class="telemetry-list">
+                            <div class="telemetry-row">
+                                <dt class="telemetry-domain">
+                                    <span class="telemetry-index">01</span>
+                                    <span data-i18n="spec.row1.domain">Cloud &amp; Platform</span>
+                                    <span class="telemetry-stack" data-i18n="spec.row1.stack">AWS · Kubernetes · Docker</span>
+                                </dt>
+                                <dd class="telemetry-detail" data-i18n="spec.row1.detail">
+                                    Resilient cloud infrastructure, event-driven systems, and end-to-end observability.
+                                </dd>
+                            </div>
+                            <div class="telemetry-row">
+                                <dt class="telemetry-domain">
+                                    <span class="telemetry-index">02</span>
+                                    <span data-i18n="spec.row2.domain">Agentic Workflows</span>
+                                    <span class="telemetry-stack" data-i18n="spec.row2.stack">mARC · LLM Gateways · RAG</span>
+                                </dt>
+                                <dd class="telemetry-detail" data-i18n="spec.row2.detail">
+                                    Autonomous specialist agent teams (@dev, @sre, @sec, @rev) integrated into engineering delivery.
+                                </dd>
+                            </div>
+                            <div class="telemetry-row">
+                                <dt class="telemetry-domain">
+                                    <span class="telemetry-index">03</span>
+                                    <span data-i18n="spec.row3.domain">Cryptography &amp; Sync</span>
+                                    <span class="telemetry-stack" data-i18n="spec.row3.stack">Zero-Knowledge E2E · Sync</span>
+                                </dt>
+                                <dd class="telemetry-detail" data-i18n="spec.row3.detail">
+                                    Client-side encrypted records with deterministic offline sync running in production in Vaelo.
+                                </dd>
+                            </div>
+                            <div class="telemetry-row">
+                                <dt class="telemetry-domain">
+                                    <span class="telemetry-index">04</span>
+                                    <span data-i18n="spec.row4.domain">Governance &amp; Delivery</span>
+                                    <span class="telemetry-stack" data-i18n="spec.row4.stack">CI/CD · @sec · Playwright</span>
+                                </dt>
+                                <dd class="telemetry-detail" data-i18n="spec.row4.detail">
+                                    Automated deployment pipelines with continuous security and performance verification.
+                                </dd>
+                            </div>
+                        </dl>
+                        <div class="telemetry-footer">
+                            <span class="telemetry-footer-label" data-i18n="spec.footer_label">Auditable in-house systems in production:</span>
+                            <a href="#products" class="telemetry-link">
+                                <span data-i18n="spec.footer_cta">Inspect Vaelo &amp; mARC</span>
+                                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how" class="how">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="how.title">How it works</h2>
+                    <p class="section-desc" data-i18n="how.desc">
+                        The agent does not approve its own work. The gate decides whether it passes, and product and risk decisions stay with a person.
+                    </p>
+                </div>
+                <ol class="flow">
+                    <li class="flow-step reveal">
+                        <span class="flow-index">01</span>
+                        <h3 class="flow-title" data-i18n="how.step1.title">Spec</h3>
+                        <p data-i18n="how.step1.desc">Intent becomes a written spec with scope and acceptance criteria. A person decides what gets built.</p>
+                    </li>
+                    <li class="flow-step reveal">
+                        <span class="flow-index">02</span>
+                        <h3 class="flow-title" data-i18n="how.step2.title">Agent builds</h3>
+                        <p data-i18n="how.step2.desc">Specialist agents implement from the spec, following the rules in the project's AGENTS.md.</p>
+                    </li>
+                    <li class="flow-step flow-step--gate reveal">
+                        <span class="flow-index">03</span>
+                        <h3 class="flow-title" data-i18n="how.step3.title">Gates decide</h3>
+                        <p data-i18n="how.step3.desc">Security, review, tests and CI evaluate the result independently of whoever wrote the code. Findings are recorded.</p>
+                        <div class="flow-chips">
+                            <span class="project-tag">@sec</span>
+                            <span class="project-tag">@rev</span>
+                            <span class="project-tag" data-i18n="how.chip.tests">tests</span>
+                            <span class="project-tag">CI</span>
+                        </div>
+                    </li>
+                    <li class="flow-step reveal">
+                        <span class="flow-index">04</span>
+                        <h3 class="flow-title" data-i18n="how.step4.title">Human decision</h3>
+                        <p data-i18n="how.step4.desc">Product and risk decisions go to the accountable senior engineer as a GitHub issue.</p>
+                    </li>
+                    <li class="flow-step reveal">
+                        <span class="flow-index">05</span>
+                        <h3 class="flow-title" data-i18n="how.step5.title">Deploy</h3>
+                        <p data-i18n="how.step5.desc">When the gates pass, CI deploys automatically. The one who operates the deploy and holds the deploy credential is an agent.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Offers -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="services.title">Two ways to work with NexaDuo</h2>
+                    <p class="section-desc" data-i18n="services.desc">
+                        No generic packages: each project is scoped in a conversation. In both cases, the code, the harness and the docs stay with you.
+                    </p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <div class="service-card-top">
+                            <div class="service-icon">
+                                <i class="fas fa-hammer" aria-hidden="true"></i>
+                            </div>
+                            <div class="service-heading-group">
+                                <h3 data-i18n="service1.title">Build your app with agents</h3>
+                                <span class="service-scope" data-i18n="service1.scope">OFFER A · FIXED SCOPE</span>
+                            </div>
+                        </div>
+                        <p data-i18n="service1.desc">For founders and small businesses who want a finished app or product without assembling a team. We fix the scope, our agents build it, and a senior engineer delivers.</p>
+                        <ul class="service-list">
+                            <li data-i18n="service1.item1">Written spec, fixed scope</li>
+                            <li data-i18n="service1.item2">Built by agents</li>
+                            <li data-i18n="service1.item3">Security and review gates</li>
+                            <li data-i18n="service1.item4">Repository and docs delivered</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card-top">
+                            <div class="service-icon">
+                                <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>
+                            </div>
+                            <div class="service-heading-group">
+                                <h3 data-i18n="service2.title">Install agents and gates in your team</h3>
+                                <span class="service-scope" data-i18n="service2.scope">OFFER B · FOR ENGINEERING TEAMS</span>
+                            </div>
+                        </div>
+                        <p data-i18n="service2.desc">For teams that already have code and want to run agents safely. We set up the harness, gates, CI and review in your repository, and your team operates with them.</p>
+                        <ul class="service-list">
+                            <li data-i18n="service2.item1">Harness and AGENTS.md</li>
+                            <li data-i18n="service2.item2">@sec and @rev gates</li>
+                            <li data-i18n="service2.item3">CI/CD and tests</li>
+                            <li data-i18n="service2.item4">Human review and sign-off</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof -->
+        <section id="proof" class="proof">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="proof.title">Numbers you can check</h2>
+                    <p class="section-desc" data-i18n="proof.desc">
+                        Measured on Dec 8, 2026. Where the repository is public, the link goes straight to the source.
+                    </p>
+                </div>
+                <ul class="proof-list">
+                    <li class="proof-row reveal">
+                        <p class="proof-stat" data-i18n="proof.ab.stat">27 days</p>
+                        <div class="proof-body">
+                            <h3 class="proof-title" data-i18n="proof.ab.title">Audio Blackbox, first commit to production request</h3>
+                            <p data-i18n="proof.ab.desc">First commit on Aug 19, 2026. Production request on Google Play 27 days later, and the app is on the store.</p>
+                            <div class="proof-links">
+                                <a href="https://play.google.com/store/apps/details?id=cc.machado.audioblackbox" target="_blank" rel="noopener noreferrer" class="proof-link">
+                                    <i class="fab fa-google-play" aria-hidden="true"></i> <span data-i18n="proof.link.play">Google Play</span>
+                                </a>
+                                <a href="https://github.com/alexandre-machado/audio-blackbox" target="_blank" rel="noopener noreferrer" class="proof-link">
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proof.link.repo_public">Public repository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="proof-row reveal">
+                        <p class="proof-stat" data-i18n="proof.vl.stat">Web + Android</p>
+                        <div class="proof-body">
+                            <h3 class="proof-title" data-i18n="proof.vl.title">Vaelo, live on the web and Google Play</h3>
+                            <p data-i18n="proof.vl.desc">First commit on Oct 19, 2026. Today the app runs at app.vaelo.club and on Google Play.</p>
+                            <div class="proof-links">
+                                <a href="https://app.vaelo.club" target="_blank" rel="noopener noreferrer" class="proof-link">
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proof.link.web">Open in the browser</span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=club.vaelo.android" target="_blank" rel="noopener noreferrer" class="proof-link">
+                                    <i class="fab fa-google-play" aria-hidden="true"></i> <span data-i18n="proof.link.play">Google Play</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="proof-row reveal">
+                        <p class="proof-stat" data-i18n="proof.vc.stat">94%</p>
+                        <div class="proof-body">
+                            <h3 class="proof-title" data-i18n="proof.vc.title">Vaelo, commits co-authored by an agent</h3>
+                            <p data-i18n="proof.vc.desc">2,752 of 2,937 commits on main carry an agent Co-Authored-By trailer. Counted on Dec 8, 2026, from the git history.</p>
+                            <p class="proof-note" data-i18n="proof.vc.note">Private repository, so no link.</p>
+                        </div>
+                    </li>
+                    <li class="proof-row reveal">
+                        <p class="proof-stat" data-i18n="proof.mc.stat">218</p>
+                        <div class="proof-body">
+                            <h3 class="proof-title" data-i18n="proof.mc.title">mARC, merged pull requests</h3>
+                            <p data-i18n="proof.mc.desc">Public repository with a mandatory @sec and @rev gate before merge. Count of merged PRs on Dec 8, 2026.</p>
+                            <div class="proof-links">
+                                <a href="https://github.com/NexaDuo/mARC/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener noreferrer" class="proof-link">
+                                    <i class="fas fa-code-pull-request" aria-hidden="true"></i> <span data-i18n="proof.link.prs">Merged PRs</span>
+                                </a>
+                                <a href="https://github.com/NexaDuo/mARC" target="_blank" rel="noopener noreferrer" class="proof-link">
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="project.repo">Repository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section id="products" class="products">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="products.title">Products</h2>
+                    <p class="section-desc" data-i18n="products.desc">
+                        Software we build, maintain, and use every day.
+                    </p>
+                </div>
+
+                <article class="product-featured reveal">
+                    <div class="product-featured-stage">
+                        <img class="product-featured-screen" src="/assets/vaelo-screen.webp" width="540" height="1080" loading="lazy"
+                            alt="Vaelo screen: a trip group with the amount you receive and buttons to add an expense, settle up, and invite"
+                            data-i18n-attr="alt:product.vaelo.screen_alt">
+                    </div>
+                    <div class="product-featured-body">
+                        <div class="product-featured-header">
+                            <h3 class="product-name">
+                                <img src="/assets/vaelo-icon.png" alt="" width="40" height="40" loading="lazy">
+                                <span>Vaelo</span>
+                            </h3>
+                            <p class="product-status">
+                                <span class="product-status-dot" aria-hidden="true"></span>
+                                <span data-i18n="product.vaelo.status">On the web and Android · iPhone soon</span>
+                            </p>
+                        </div>
+                        <p class="product-pitch" data-i18n="product.vaelo.pitch">Group expenses, without giving away your data.</p>
+                        <p class="product-desc" data-i18n="product.vaelo.desc">
+                            The app for splitting the bills of a trip, a shared home, or a night out. Entries live on your devices and only travel end-to-end encrypted.
+                        </p>
+                        <ul class="product-points">
+                            <li><i class="fas fa-lock" aria-hidden="true"></i><span data-i18n="product.vaelo.point1">End-to-end encrypted: the server only relays data it cannot read</span></li>
+                            <li><i class="fas fa-wifi" aria-hidden="true"></i><span data-i18n="product.vaelo.point2">Works offline and syncs when the connection comes back</span></li>
+                            <li><i class="fas fa-scale-balanced" aria-hidden="true"></i><span data-i18n="product.vaelo.point3">Equal splits, exact amounts, percentages, or shares, with Brazilian IPCA inflation correction</span></li>
+                        </ul>
+                        <div class="product-links">
+                            <a href="https://app.vaelo.club" target="_blank" rel="noopener noreferrer" class="btn btn-vaelo">
+                                <span data-i18n="product.vaelo.open">Open in the browser</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=club.vaelo.android" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                                <i class="fab fa-google-play" aria-hidden="true"></i> <span data-i18n="product.vaelo.play">Get it on Google Play</span>
+                            </a>
+                            <a href="https://vaelo.club" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                                <span data-i18n="product.vaelo.site">Discover Vaelo</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card reveal">
+                    <div class="product-card-media">
+                        <img src="/assets/marc-og-image.png" alt="" width="1200" height="630" loading="lazy">
+                    </div>
+                    <div class="product-card-body">
+                        <h3 data-i18n="project.marc.title">mARC (Multi-Agent Relay Control)</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">AI/Agentic</span>
+                            <span class="project-tag">Claude Code</span>
+                            <span class="project-tag">Open source</span>
+                        </div>
+                        <p data-i18n="project.marc.desc">
+                            An AI agent team operating as specialists in an IRC-style console. Built on Claude Code, Google Antigravity, and Copilot CLI. Automates end-to-end development with defined @dev, @sre, @design, @sec, and @rev roles.
+                        </p>
+                        <div class="product-links">
+                            <a href="https://marc.nexaduo.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <span data-i18n="project.visit">Visit Site</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://github.com/NexaDuo/mARC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                                <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="project.repo">Repository</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <h3 class="lab-title reveal" data-i18n="lab.title">Open source and experiments</h3>
+                <div class="lab-grid">
+                    <article class="product-card product-card--lab reveal">
+                        <div class="product-card-media">
+                            <img src="/assets/debora-whisper.webp" alt="" width="640" height="640" loading="lazy" class="product-card-img--mascot">
+                        </div>
+                        <div class="product-card-body">
+                            <h4 data-i18n="project.debora.title">Débora Whisper</h4>
+                            <div class="project-tags">
+                                <span class="project-tag">Windows &amp; Linux</span>
+                                <span class="project-tag">Intel NPU · CUDA</span>
+                                <span class="project-tag">Voice AI</span>
+                                <span class="project-tag">Open source</span>
+                            </div>
+                            <p data-i18n="project.debora.desc">
+                                100% local voice-to-text dictation and conversational harness for Windows and Linux, accelerated on Intel NPU (OpenVINO) or NVIDIA RTX (CUDA), featuring a Dynamic Island overlay and direct Claude Code mode.
+                            </p>
+                            <div class="product-links">
+                                <a href="https://github.com/alexandre-machado/debora-whisper" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="project.repo">Repository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--lab reveal">
+                        <div class="product-card-media">
+                            <img src="/assets/audio-blackbox-og-image.png" alt="" width="1024" height="500" loading="lazy">
+                        </div>
+                        <div class="product-card-body">
+                            <h4 data-i18n="project.audio_blackbox.title">Audio Blackbox</h4>
+                            <div class="project-tags">
+                                <span class="project-tag">Android</span>
+                                <span class="project-tag">Kotlin</span>
+                                <span class="project-tag">Audio</span>
+                            </div>
+                            <p data-i18n="project.audio_blackbox.desc">
+                                A continuous memory audio recorder for Android that keeps a rolling window of audio and writes to storage only when explicitly requested.
+                            </p>
+                            <div class="product-links">
+                                <a href="https://audioblackbox.machado.cc/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                    <span data-i18n="project.visit">Visit Site</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://github.com/alexandre-machado/audio-blackbox" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="project.repo">Repository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pub-header reveal">
+                    <div class="pub-header-text">
+                        <h3 class="pub-title" data-i18n="pub.title">Publications and technical writing</h3>
+                        <p class="pub-subtitle" data-i18n="pub.desc">
+                            Field notes on agentic architecture, platform engineering, and production systems.
+                        </p>
+                    </div>
+                    <div class="pub-profiles">
+                        <a href="https://medium.com/@alexandre-machado" target="_blank" rel="noopener noreferrer" class="pub-profile-link">
+                            <i class="fab fa-medium" aria-hidden="true"></i> <span>Medium</span>
+                        </a>
+                        <a href="https://dev.to/alexandremachado" target="_blank" rel="noopener noreferrer" class="pub-profile-link">
+                            <i class="fab fa-dev" aria-hidden="true"></i> <span>dev.to</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/alexandre~machado/" target="_blank" rel="noopener noreferrer" class="pub-profile-link">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i> <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="pub-list">
+                    <article class="pub-card reveal">
+                        <div class="pub-card-body">
+                            <h4 class="pub-item-title" data-i18n="pub.item1.title">
+                                I Gave Claude Code a Voice on My Windows Laptop. The Slowest Part Is the Voice.
+                            </h4>
+                            <div class="pub-meta">
+                                <time class="pub-date" datetime="2026-10" data-i18n="pub.item1.date">Oct 2026</time>
+                                <span class="project-tag">Claude Code</span>
+                                <span class="project-tag">Voice TTS</span>
+                                <span class="project-tag">Local AI</span>
+                            </div>
+                            <p class="pub-item-desc" data-i18n="pub.item1.desc">
+                                Latency and architecture breakdown of wiring local neural speech synthesis into a daily Claude Code engineering workflow on Windows.
+                            </p>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://dev.to/alexandremachado/i-gave-claude-code-a-voice-on-my-windows-laptop-the-slowest-part-is-the-voice-10ma"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-ghost pub-btn">
+                                <i class="fab fa-dev" aria-hidden="true"></i> <span>dev.to</span>
+                                <i class="fas fa-arrow-up-right-from-square pub-ext-icon" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://medium.com/@alexandre-machado/i-gave-claude-code-a-voice-on-my-windows-laptop-the-slowest-part-is-the-voice-81987566e524"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-ghost pub-btn">
+                                <i class="fab fa-medium" aria-hidden="true"></i> <span>Medium</span>
+                                <i class="fas fa-arrow-up-right-from-square pub-ext-icon" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="pub-card reveal">
+                        <div class="pub-card-body">
+                            <h4 class="pub-item-title" data-i18n="pub.item2.title">
+                                My AI team has a tech lead, a board, and a security gate it can’t skip
+                            </h4>
+                            <div class="pub-meta">
+                                <time class="pub-date" datetime="2026-07" data-i18n="pub.item2.date">Jul 2026</time>
+                                <span class="project-tag">mARC</span>
+                                <span class="project-tag">Multi-Agent</span>
+                                <span class="project-tag">DevSecOps</span>
+                            </div>
+                            <p class="pub-item-desc" data-i18n="pub.item2.desc">
+                                How we built mARC to run a real repository with isolated specialist roles (@techlead, @dev, @sre, @sec, @rev) and a mandatory pre-merge security gate.
+                            </p>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://medium.com/@alexandre-machado/my-ai-team-has-a-tech-lead-a-board-and-a-security-gate-it-cant-skip-01b6b8904377"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-ghost pub-btn">
+                                <i class="fab fa-medium" aria-hidden="true"></i> <span>Medium</span>
+                                <i class="fas fa-arrow-up-right-from-square pub-ext-icon" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://dev.to/alexandremachado/marc-irc-style-ai-agent-team-for-claude-code-that-runs-its-own-repo-22kk"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-ghost pub-btn">
+                                <i class="fab fa-dev" aria-hidden="true"></i> <span>dev.to</span>
+                                <i class="fas fa-arrow-up-right-from-square pub-ext-icon" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="pub-card reveal">
+                        <div class="pub-card-body">
+                            <h4 class="pub-item-title" data-i18n="pub.item3.title">
+                                Fale com o Xerife!!
+                            </h4>
+                            <div class="pub-meta">
+                                <time class="pub-date" datetime="2021-07" data-i18n="pub.item3.date">Jul 2021</time>
+                                <span class="project-tag">Warren Tech</span>
+                                <span class="project-tag" data-i18n="pub.item3.tag">Engineering</span>
+                            </div>
+                            <p class="pub-item-desc" data-i18n="pub.item3.desc">
+                                Published on the Warren Brazil engineering blog on technical team organization, protecting engineering focus, and scaling incident triage.
+                            </p>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://medium.com/warren-tech/fale-com-o-xerife-6929002b9d5e"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-ghost pub-btn">
+                                <i class="fab fa-medium" aria-hidden="true"></i> <span>Medium · Warren Tech</span>
+                                <i class="fas fa-arrow-up-right-from-square pub-ext-icon" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2>
+                    <p class="section-desc" data-i18n="faq.desc">Direct answers for anyone evaluating NexaDuo.</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q1">What does NexaDuo do?</h3>
+                        <p class="faq-a" data-i18n="faq.a1">NexaDuo is a software factory run by AI agents, based in Porto Alegre, Brazil. We build apps and products with a team of agents, or install agents, gates, CI and review in the client's engineering team.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q2">How is code written by agents reviewed?</h3>
+                        <p class="faq-a" data-i18n="faq.a2">After the agent implements, the gates evaluate the result: security (@sec), review (@rev), tests and CI. They are independent of whoever wrote the code and findings are recorded. Only what passes the gates moves on to deploy.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q3">Who is accountable for the delivery?</h3>
+                        <p class="faq-a" data-i18n="faq.a3">A senior engineer, Alexandre Machado, founder of NexaDuo. Product and risk decisions reach him as a GitHub issue.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q4">Where can I check that this works?</h3>
+                        <p class="faq-a" data-i18n="faq.a4">In the numbers section: Audio Blackbox went from first commit to a production request on Google Play in 27 days, Vaelo is live on the web and Google Play, and mARC is a public GitHub repository with a mandatory security and review gate.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q5">Does the code stay with me?</h3>
+                        <p class="faq-a" data-i18n="faq.a5">Yes. In both offers, the code, the harness and the docs stay with the client.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-q" data-i18n="faq.q6">Do you build AI-assisted apps for people without an engineering team?</h3>
+                        <p class="faq-a" data-i18n="faq.a6">Yes. For founders and small businesses, offer A builds the app or product with a fixed scope, defined in a conversation. There is no list price: write to contato@nexaduo.com.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header section-spine reveal">
+                    <h2 class="section-title" data-i18n="contact.title">Let's talk about your project</h2>
+                    <p class="section-desc" data-i18n="contact.desc">
+                        No form, no funnel: you talk directly to Alexandre, who is accountable for the delivery.
+                    </p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-team reveal">
+                        <h3 data-i18n="contact.team_title">Leadership &amp; Engineering</h3>
+                        <div class="contact-person">
+                            <picture>
+                                <source srcset="/assets/alexandre-64.webp" type="image/webp">
+                                <img src="/assets/alexandre.jpeg" alt="Alexandre Machado" class="contact-photo"
+                                    width="64" height="64" loading="lazy">
+                            </picture>
+                            <div class="contact-person-info">
+                                <h4>Alexandre Machado</h4>
+                                <p class="contact-role" data-i18n="contact.person_role">Founder &amp; Principal Engineer</p>
+                                <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+5551994410700">+55 (51) 994 410 700</a></p>
+                                <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:alexandre@nexaduo.com">alexandre@nexaduo.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-details reveal">
+                        <h3 data-i18n="contact.info_title">Direct Channels &amp; Registration</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:contato@nexaduo.com">contato@nexaduo.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span data-i18n="contact.location">Porto Alegre, RS - Brazil</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-building" aria-hidden="true"></i>
+                            <span>CNPJ: 29.667.108/0001-14</span>
+                        </div>
+                        <div class="contact-social">
+                            <a href="https://www.linkedin.com/company/nexaduo" target="_blank" rel="noopener noreferrer"
+                                class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://github.com/NexaDuo" target="_blank" rel="noopener noreferrer"
+                                class="social-link" aria-label="GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-brand">
+                        <picture>
+                            <source srcset="/assets/NexaDuo-40.webp" type="image/webp">
+                            <img src="/assets/NexaDuo.png" alt="NexaDuo" width="36" height="36">
+                        </picture>
+                        <span>NexaDuo</span>
+                    </a>
+                    <p data-i18n="footer.tagline">Agents build. Gates decide. A senior engineer signs off.</p>
+                </div>
+                <div class="footer-nav">
+                    <h4 data-i18n="footer.links">Links</h4>
+                    <ul>
+                        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+                        <li><a href="#services" data-i18n="nav.offers">Offers</a></li>
+                        <li><a href="#proof" data-i18n="nav.proof">Proof</a></li>
+                        <li><a href="#products" data-i18n="nav.products">Products</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                        <li><a href="/privacy-policy" data-i18n="footer.privacy">Privacy Policy</a></li>
+                        <li><a href="/terms-of-service" data-i18n="footer.terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-info">
+                    <h4 data-i18n="footer.contact_title">Contact</h4>
+                    <p>contato@nexaduo.com</p>
+                    <p data-i18n="contact.location">Porto Alegre, RS - Brazil</p>
+                    <p>CNPJ: 29.667.108/0001-14</p>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2026 NexaDuo. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/company/nexaduo" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://github.com/NexaDuo" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/i18n.js?v=20261208c" defer></script>
+    <script src="/script.js?v=20261208c" defer></script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "s642wvi999");
+    </script>
+</body>
+
+</html>
