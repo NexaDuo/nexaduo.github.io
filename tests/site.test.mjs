@@ -100,7 +100,7 @@ assert(brandDeltaDesktop <= 1.5, `Logo & "NexaDuo" text share vertical center on
 // Nav links
 console.log('\n🔗 Navigation');
 const navLinks = desktop.locator('.nav-menu .nav-link');
-assert(await navLinks.count() === 4, '4 nav links present');
+assert(await navLinks.count() === 5, '5 nav links present (how, offers, proof, products, contact)');
 assert(await desktop.locator('.nav-cta').isVisible(), 'CTA button visible');
 assert(await desktop.locator('.nav-toggle').isHidden(), 'Hamburger hidden on desktop');
 
@@ -129,7 +129,7 @@ await desktop.mouse.move(0, 0);
 
 // Smooth scroll + no hash
 console.log('\n📜 Scroll & URL');
-await desktop.locator('.nav-link', { hasText: 'Serviços' }).click();
+await desktop.locator('.nav-link', { hasText: 'Ofertas' }).click();
 await desktop.waitForTimeout(1000);
 const urlAfterClick = desktop.url();
 assert(!urlAfterClick.includes('#'), `No hash in URL after click (${urlAfterClick})`);
@@ -152,6 +152,9 @@ assert(await desktop.locator('.hero-proof-bar').isVisible(), 'Hero practitioner 
 assert(await desktop.locator('.telemetry-panel').isVisible(), 'Architecture telemetry panel visible');
 assert(await desktop.locator('.telemetry-row').count() === 4, '4 architecture telemetry domains present');
 assert(await desktop.locator('.hero-actions .btn-primary').isVisible(), 'Primary CTA visible');
+assert((await desktop.locator('.hero-actions .btn-primary').getAttribute('href')) === 'mailto:contato@nexaduo.com', 'Hero primary CTA is a direct mailto (no lead-capture form)');
+assert(await desktop.locator('form').count() === 0, 'No form on the home page');
+assert((await desktop.locator('.hero-title').innerText()).includes('engenheiro sênior assina'), 'Hero carries the thesis in PT');
 assert(await desktop.locator('.hero-actions .btn-ghost').isVisible(), 'Secondary CTA visible');
 
 const heroAccent = desktop.locator('.hero-accent').first();
@@ -161,7 +164,7 @@ assert(accentColor !== 'rgb(248, 250, 252)', `Hero accent text has distinct emph
 // Services section
 console.log('\n💼 Services');
 const cards = desktop.locator('.service-card');
-assert(await cards.count() === 2, '2 service cards');
+assert(await cards.count() === 2, '2 offer cards (A and B)');
 
 // Check grid layout (3 columns)
 const card1 = await cards.nth(0).boundingBox();
@@ -396,7 +399,7 @@ const h1Count = await a11y.locator('h1').count();
 assert(h1Count === 1, 'Single H1 on page');
 
 const h2Count = await a11y.locator('h2').count();
-assert(h2Count === 3, `3 H2 sections: services + products + contact (found ${h2Count})`);
+assert(h2Count === 5, `5 H2 sections: how + offers + proof + products + contact (found ${h2Count})`);
 
 // Alt text on images
 const imgsWithoutAlt = await a11y.locator('img:not([alt])').count();
@@ -472,13 +475,13 @@ let htmlLang = await enPage.evaluate(() => document.documentElement.lang);
 assert(htmlLang === 'en', `en-US visitor auto-detects English (<html lang="${htmlLang}">)`);
 
 let firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'Home', `Nav rendered in EN (first link "${firstLink}")`);
+assert(firstLink === 'How it works', `Nav rendered in EN (first link "${firstLink}")`);
 
 let enPressed = await enPage.locator('.lang-btn[data-lang="en"]').getAttribute('aria-pressed');
 assert(enPressed === 'true', 'EN selector marked active for en-US visitor');
 
 const enTitle = await enPage.title();
-assert(enTitle.includes('Innovative Technology'), `<title> translated to EN ("${enTitle}")`);
+assert(enTitle === 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.', `<title> translated to EN ("${enTitle}")`);
 
 // (2) Clicking the toggle switches to PT-BR and updates <html lang> (no reload)
 await enPage.locator('.lang-btn[data-lang="pt"]').click();
@@ -488,7 +491,7 @@ htmlLang = await enPage.evaluate(() => document.documentElement.lang);
 assert(htmlLang === 'pt-BR', `Toggle switches <html lang> to pt-BR ("${htmlLang}")`);
 
 firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'Início', `Content switched to PT instantly without reload ("${firstLink}")`);
+assert(firstLink === 'Como funciona', `Content switched to PT instantly without reload ("${firstLink}")`);
 
 // (3) Reload preserves the manual choice via localStorage (over auto-detection)
 await enPage.reload({ waitUntil: 'networkidle' });
@@ -500,7 +503,7 @@ const stored = await enPage.evaluate(() => localStorage.getItem('nexaduo-lang'))
 assert(stored === 'pt', `Choice persisted in localStorage ("${stored}")`);
 
 firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'Início', `PT content restored after reload ("${firstLink}")`);
+assert(firstLink === 'Como funciona', `PT content restored after reload ("${firstLink}")`);
 await enCtx.close();
 
 // (4) An unknown locale falls back to PT-BR
@@ -512,11 +515,100 @@ htmlLang = await xxPage.evaluate(() => document.documentElement.lang);
 assert(htmlLang === 'pt-BR', `Unknown locale (fr-FR) falls back to PT-BR ("${htmlLang}")`);
 
 firstLink = (await xxPage.locator('.nav-menu .nav-link').first().textContent()).trim();
-assert(firstLink === 'Início', `Fallback content is PT ("${firstLink}")`);
+assert(firstLink === 'Como funciona', `Fallback content is PT ("${firstLink}")`);
 
 let ptPressed = await xxPage.locator('.lang-btn[data-lang="pt"]').getAttribute('aria-pressed');
 assert(ptPressed === 'true', 'PT selector marked active on fallback');
 await xxCtx.close();
+
+// =============================================
+// POSITIONING: thesis, flow, offers, proof, parity
+// =============================================
+console.log('\n🏭 POSITIONING (software factory)');
+console.log('─'.repeat(40));
+
+const PT_TITLE = 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina';
+const posCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
+const pos = await posCtx.newPage();
+await pos.goto(BASE, { waitUntil: 'networkidle' });
+
+// Static HTML (what LinkedIn and crawlers read, before any JS runs) already carries the PT thesis.
+const rawHtml = await (await fetch(BASE + '/')).text();
+assert(rawHtml.includes(`<title data-i18n="meta.title">${PT_TITLE}</title>`), 'Static <title> carries the PT thesis');
+assert(!/Soluções Tecnológicas Inovadoras|soluções digitais inovadoras/i.test(rawHtml), 'No legacy agency jargon in static HTML');
+for (const sel of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    const m = new RegExp(`<meta[^>]*${sel.match(/"([^"]+)"/)[1]}[^>]*content="([^"]*)"`, 's').exec(rawHtml);
+    assert(m && m[1].length > 60 && m[1].length <= 200, `${sel} present with sane length (${m ? m[1].length : 0})`);
+}
+assert(/twitter:card/.test(rawHtml), 'twitter:card meta present');
+
+assert(await pos.title() === PT_TITLE, 'PT <title> after i18n');
+assert(await pos.locator('#how .flow-step').count() === 5, 'Flow has 5 steps (spec, agent, gates, human sign-off, deploy)');
+assert(await pos.locator('#how .flow-step--gate .project-tag').count() === 4, 'Gate step lists @sec, @rev, tests, CI');
+assert(await pos.locator('#services .service-card').count() === 2, 'Two offers (A and B)');
+assert(await pos.locator('#proof .proof-row').count() === 4, 'Proof has 4 rows');
+
+// Proof links point to the verifiable sources.
+const hrefs = await pos.locator('#proof a').evaluateAll(as => as.map(a => a.href));
+for (const want of [
+    'https://play.google.com/store/apps/details?id=cc.machado.audioblackbox',
+    'https://github.com/alexandre-machado/audio-blackbox',
+    'https://app.vaelo.club/',
+    'https://play.google.com/store/apps/details?id=club.vaelo.android',
+    'https://github.com/NexaDuo/mARC/pulls?q=is%3Apr+is%3Amerged',
+    'https://github.com/NexaDuo/mARC',
+]) {
+    assert(hrefs.includes(want), `Proof link present: ${want}`);
+}
+assert(!hrefs.some(h => /github\.com\/NexaDuo\/vaelo/i.test(h)), 'Private Vaelo repo is not linked');
+
+// i18n parity: identical key sets, every data-i18n key in the HTML exists in both languages.
+const parity = await pos.evaluate(() => {
+    const { dict } = window.NexaDuoI18n;
+    const pt = Object.keys(dict.pt), en = Object.keys(dict.en);
+    const used = new Set();
+    document.querySelectorAll('[data-i18n]').forEach(el => used.add(el.getAttribute('data-i18n')));
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => used.add(p.slice(p.indexOf(':') + 1).trim())));
+    return {
+        onlyPt: pt.filter(k => !(k in dict.en)),
+        onlyEn: en.filter(k => !(k in dict.pt)),
+        missing: [...used].filter(k => !(k in dict.pt) || !(k in dict.en)),
+    };
+});
+assert(parity.onlyPt.length === 0 && parity.onlyEn.length === 0, `PT and EN dictionaries have identical keys (pt-only: ${parity.onlyPt.join(',') || 'none'}; en-only: ${parity.onlyEn.join(',') || 'none'})`);
+assert(parity.missing.length === 0, `Every data-i18n key used on home exists in PT and EN (missing: ${parity.missing.join(',') || 'none'})`);
+
+// Copy guards in both languages: no em/en dashes, no App Store claim (iOS is TestFlight only).
+for (const lang of ['pt', 'en']) {
+    await pos.evaluate(l => window.NexaDuoI18n.setLanguage(l, false), lang);
+    const text = await pos.evaluate(() => document.body.innerText);
+    const meta = await pos.evaluate(() => [...document.querySelectorAll('meta[content], img[alt]')].map(e => e.getAttribute('content') ?? e.getAttribute('alt')).join('\n') + '\n' + document.title);
+    assert(!/[—–]/.test(text + meta), `No em/en dash in visible home copy and meta (${lang})`);
+    assert(!/app store/i.test(text + meta), `No App Store claim (${lang})`);
+}
+await pos.evaluate(() => window.NexaDuoI18n.setLanguage('en', false));
+const enDesc = await pos.locator('meta[name="description"]').getAttribute('content');
+assert(enDesc.startsWith('Agents build, gates decide, a senior engineer signs off.'), 'EN meta description carries the thesis');
+assert((await pos.locator('.hero-title').innerText()).includes('A senior engineer signs off'), 'Hero carries the thesis in EN');
+assert((await pos.locator('meta[name="twitter:description"]').getAttribute('content')).startsWith('Software built by agents'), 'EN twitter description translated');
+await posCtx.close();
+
+// Reduced motion: flow steps are visible without the scroll reveal.
+const rmCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR', reducedMotion: 'reduce' });
+const rm = await rmCtx.newPage();
+await rm.goto(BASE, { waitUntil: 'networkidle' });
+const rmOpacity = await rm.locator('.flow-step').first().evaluate(el => getComputedStyle(el).opacity);
+assert(rmOpacity === '1', `Flow steps are visible under prefers-reduced-motion (opacity ${rmOpacity})`);
+await rmCtx.close();
+
+// Small phones: no horizontal overflow at 360px in either language.
+for (const locale of ['pt-BR', 'en-US']) {
+    const sm = await browser.newPage({ viewport: { width: 360, height: 740 }, locale });
+    await sm.goto(BASE, { waitUntil: 'networkidle' });
+    const sw = await sm.evaluate(() => document.documentElement.scrollWidth);
+    assert(sw <= 360, `No horizontal overflow at 360px (${locale}, scrollWidth ${sw})`);
+    await sm.close();
+}
 
 // =============================================
 // SEO — canonical / og:url on index + legal pages
