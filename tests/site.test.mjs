@@ -578,6 +578,19 @@ const parity = await pos.evaluate(() => {
 assert(parity.onlyPt.length === 0 && parity.onlyEn.length === 0, `PT and EN dictionaries have identical keys (pt-only: ${parity.onlyPt.join(',') || 'none'}; en-only: ${parity.onlyEn.join(',') || 'none'})`);
 assert(parity.missing.length === 0, `Every data-i18n key used on home exists in PT and EN (missing: ${parity.missing.join(',') || 'none'})`);
 
+// Copy guards: no "linha" jargon in PT, no "the line" in EN, and no false claim that the agent
+// has no production access (the deploy agent holds deploy credentials).
+const copy = await pos.evaluate(() => {
+    const { dict } = window.NexaDuoI18n;
+    return { pt: Object.values(dict.pt).join('\n'), en: Object.values(dict.en).join('\n') };
+});
+const staticText = rawHtml.replace(/<[^>]+>/g, ' ');
+assert(!/\blinha\b/i.test(copy.pt + staticText), 'No "linha" in PT copy (dictionary and static HTML)');
+assert(!/\b(the|our) line\b|production line/i.test(copy.en), 'No "the line" in EN copy');
+assert(!/nunca tem credencial|never holds production|no production access|sem acesso (a|à) produção/i.test(copy.pt + copy.en + staticText), 'No false "agent has no production credentials" claim');
+assert(/credencial de deploy/.test(copy.pt) && /deploy credentials/.test(copy.en), 'Deploy step states the agent holds deploy credentials (PT and EN)');
+assert(/issue no GitHub/.test(copy.pt) && /GitHub issue/.test(copy.en), 'Human decision step routes product and risk decisions via GitHub issue (PT and EN)');
+
 // Copy guards in both languages: no em/en dashes, no App Store claim (iOS is TestFlight only).
 for (const lang of ['pt', 'en']) {
     await pos.evaluate(l => window.NexaDuoI18n.setLanguage(l, false), lang);

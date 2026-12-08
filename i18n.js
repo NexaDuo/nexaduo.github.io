@@ -52,15 +52,15 @@
 
             // Home - meta
             'meta.title': 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina',
-            'meta.description': 'Agentes constroem, o gate decide, um engenheiro sênior assina. Construímos seu app com a nossa linha ou instalamos gates, CI e revisão no seu time.',
+            'meta.description': 'Agentes constroem, o gate decide, um engenheiro sênior assina. Construímos seu app com um time de agentes de IA ou instalamos gates, CI e revisão no seu time.',
             'og.description': 'Software feito por agentes, com gates de segurança e revisão e um engenheiro sênior responsável. Prova no ar: Vaelo, mARC e Audio Blackbox.',
 
             // Home - hero
             'hero.badge': 'Inovação &amp; Tecnologia',
             'hero.title': 'Agentes constroem, <span class="hero-accent">o gate decide</span>, um engenheiro sênior assina.',
             'hero.cta_primary': 'Falar com o Alexandre',
-            'hero.desc': 'A NexaDuo é uma linha de produção de software feita com agentes de IA. Cada entrega passa por gates de segurança, revisão e testes, e é aprovada por quem responde por ela.',
-            'hero.cta_secondary': 'Como a linha funciona',
+            'hero.desc': 'A NexaDuo é uma fábrica de software com agentes de IA. Cada entrega passa por gates de segurança, revisão e testes, e um engenheiro sênior responde por ela.',
+            'hero.cta_secondary': 'Como funciona',
             'hero.proof_strip': 'Porto Alegre, BR · Software próprio em produção: Vaelo, mARC e Audio Blackbox',
 
             // Home - architecture & telemetry spec sheet
@@ -83,26 +83,26 @@
 
             // Home - services
             'services.tag': 'Serviços',
-            'services.title': 'Duas formas de trabalhar com a linha',
+            'services.title': 'Duas formas de trabalhar com a NexaDuo',
             'services.desc': 'Sem pacote genérico: cada projeto tem o escopo definido em conversa. Nos dois casos, o código, o harness e a documentação ficam com você.',
             'service1.scope': 'OFERTA A · ESCOPO FECHADO',
-            'service1.title': 'Construir o seu app com a nossa linha',
-            'service1.desc': 'Para founders e PMEs que querem um app ou produto pronto, sem montar um time. Definimos o escopo, a linha constrói e um engenheiro sênior entrega.',
+            'service1.title': 'Construir o seu app com agentes',
+            'service1.desc': 'Para founders e PMEs que querem um app ou produto pronto, sem montar um time. Definimos o escopo, nossos agentes constroem e um engenheiro sênior entrega.',
             'service1.item1': 'Especificação e escopo fechado',
             'service1.item2': 'Implementação por agentes',
             'service1.item3': 'Gates de segurança e revisão',
             'service1.item4': 'Repositório e documentação entregues',
             'service2.scope': 'OFERTA B · PARA TIMES DE ENGENHARIA',
-            'service2.title': 'Instalar a linha no seu time',
+            'service2.title': 'Instalar agentes e gates no seu time',
             'service2.desc': 'Para times que já têm código e querem rodar agentes com segurança. Montamos no seu repositório o harness, os gates, o CI e a revisão, e o time passa a operar com eles.',
             'service2.item1': 'Harness e AGENTS.md',
             'service2.item2': 'Gates @sec e @rev',
             'service2.item3': 'CI/CD e testes',
             'service2.item4': 'Revisão e aprovação humana',
 
-            // Home - how the line works
-            'how.title': 'Como a linha funciona',
-            'how.desc': 'O agente não aprova o próprio trabalho. Quem decide se passa é o gate, e quem assina a entrega é uma pessoa.',
+            // Home - how it works
+            'how.title': 'Como funciona',
+            'how.desc': 'O agente não aprova o próprio trabalho. Quem decide se passa é o gate, e as decisões de produto e de risco ficam com uma pessoa.',
             'how.step1.title': 'Especificação',
             'how.step1.desc': 'A intenção vira especificação escrita, com escopo e critérios de aceite. Quem define o que construir é uma pessoa.',
             'how.step2.title': 'Agente implementa',
@@ -110,10 +110,10 @@
             'how.step3.title': 'Gates decidem',
             'how.step3.desc': 'Segurança, revisão, testes e CI avaliam o resultado de forma independente de quem escreveu o código. Os achados ficam registrados.',
             'how.chip.tests': 'testes',
-            'how.step4.title': 'Aprovação humana',
-            'how.step4.desc': 'Um engenheiro sênior revisa o que passou nos gates e assina a entrega.',
+            'how.step4.title': 'Decisão humana',
+            'how.step4.desc': 'Decisões de produto e de risco vão para o engenheiro sênior responsável, como issue no GitHub.',
             'how.step5.title': 'Deploy',
-            'how.step5.desc': 'O deploy passa pelo CI e pela aprovação humana. O agente nunca tem credencial de produção.',
+            'how.step5.desc': 'Com os gates aprovados, o CI publica. O deploy é feito por um agente com credencial de deploy.',
 
             // Home - proof
             'proof.title': 'Números que dá para conferir',
@@ -272,15 +272,15 @@
 
             // Home - meta
             'meta.title': 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.',
-            'meta.description': 'Agents build, gates decide, a senior engineer signs off. We build your app on our line, or install gates, CI and review in your team.',
+            'meta.description': 'Agents build, gates decide, a senior engineer signs off. We build your app with a team of AI agents, or install gates, CI and review in your team.',
             'og.description': 'Software built by agents, with security and review gates and an accountable senior engineer. Live proof: Vaelo, mARC and Audio Blackbox.',
 
             // Home - hero
             'hero.badge': 'Innovation &amp; Technology',
             'hero.title': 'Agents build. <span class="hero-accent">Gates decide.</span> A senior engineer signs off.',
             'hero.cta_primary': 'Talk to Alexandre',
-            'hero.desc': 'NexaDuo is a software production line built on AI agents. Every delivery goes through security, review and test gates, and is approved by the person accountable for it.',
-            'hero.cta_secondary': 'How the line works',
+            'hero.desc': 'NexaDuo is a software factory run by AI agents. Every delivery goes through security, review and test gates, and a senior engineer is accountable for it.',
+            'hero.cta_secondary': 'How it works',
             'hero.proof_strip': 'Porto Alegre, BR · Shipped in-house software: Vaelo, mARC and Audio Blackbox',
 
             // Home - architecture & telemetry spec sheet
@@ -303,26 +303,26 @@
 
             // Home - services
             'services.tag': 'Services',
-            'services.title': 'Two ways to work with the line',
+            'services.title': 'Two ways to work with NexaDuo',
             'services.desc': 'No generic packages: each project is scoped in a conversation. In both cases, the code, the harness and the docs stay with you.',
             'service1.scope': 'OFFER A · FIXED SCOPE',
-            'service1.title': 'Build your app on our line',
-            'service1.desc': 'For founders and small businesses who want a finished app or product without assembling a team. We fix the scope, the line builds it, and a senior engineer delivers.',
+            'service1.title': 'Build your app with agents',
+            'service1.desc': 'For founders and small businesses who want a finished app or product without assembling a team. We fix the scope, our agents build it, and a senior engineer delivers.',
             'service1.item1': 'Written spec, fixed scope',
             'service1.item2': 'Built by agents',
             'service1.item3': 'Security and review gates',
             'service1.item4': 'Repository and docs delivered',
             'service2.scope': 'OFFER B · FOR ENGINEERING TEAMS',
-            'service2.title': 'Install the line in your team',
+            'service2.title': 'Install agents and gates in your team',
             'service2.desc': 'For teams that already have code and want to run agents safely. We set up the harness, gates, CI and review in your repository, and your team operates with them.',
             'service2.item1': 'Harness and AGENTS.md',
             'service2.item2': '@sec and @rev gates',
             'service2.item3': 'CI/CD and tests',
             'service2.item4': 'Human review and sign-off',
 
-            // Home - how the line works
-            'how.title': 'How the line works',
-            'how.desc': 'The agent does not approve its own work. The gate decides whether it passes, and a person signs off on the delivery.',
+            // Home - how it works
+            'how.title': 'How it works',
+            'how.desc': 'The agent does not approve its own work. The gate decides whether it passes, and product and risk decisions stay with a person.',
             'how.step1.title': 'Spec',
             'how.step1.desc': 'Intent becomes a written spec with scope and acceptance criteria. A person decides what gets built.',
             'how.step2.title': 'Agent builds',
@@ -330,10 +330,10 @@
             'how.step3.title': 'Gates decide',
             'how.step3.desc': 'Security, review, tests and CI evaluate the result independently of whoever wrote the code. Findings are recorded.',
             'how.chip.tests': 'tests',
-            'how.step4.title': 'Human sign-off',
-            'how.step4.desc': 'A senior engineer reviews what passed the gates and signs off on the delivery.',
+            'how.step4.title': 'Human decision',
+            'how.step4.desc': 'Product and risk decisions go to the accountable senior engineer as a GitHub issue.',
             'how.step5.title': 'Deploy',
-            'how.step5.desc': 'Deploy goes through CI and human approval. The agent never holds production credentials.',
+            'how.step5.desc': 'Once the gates pass, CI ships it. The deploy is run by an agent holding deploy credentials.',
 
             // Home - proof
             'proof.title': 'Numbers you can check',
