@@ -17,9 +17,19 @@ what is NOT obvious from reading the repo.
   `styles.css`. Any rule change must land in **both** or they drift (root cause of
   more than one bug this repo has seen).
 
+- **Generated pages**: `en/index.html` (static English, for crawlers and LLMs that do
+  not run JS) and the pt-BR static text plus JSON-LD block in `index.html` are produced
+  from the `DICT` in `i18n.js` by `node scripts/build-pages.mjs`. Edit copy in `i18n.js`
+  (and markup in `index.html`), then rerun the script; `npm test` fails if they drift.
+  `/en/` sets `<html data-lang-fixed="en">`. OG cards: `node scripts/build-og.mjs`.
+- SEO files at the root: `robots.txt`, `sitemap.xml` (bump `lastmod` on content changes),
+  `llms.txt` (keep numbers and links in sync with the proof section).
+
 ## Constraints
-- Pure client-side static: no runtime external libs. CSP posture relies on the
-  only external origin being the CDN used for fonts — do not add script/CDN hosts.
+- Pure client-side static: no runtime external libs. External origins that
+  exist today: Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), Font Awesome
+  (`cdnjs.cloudflare.com`) and Microsoft Clarity (`www.clarity.ms`). Do not add script/CDN
+  hosts beyond these, and keep the privacy policy in sync with any analytics tool.
 - Reproducibility: every change in versioned HTML/CSS/JS; no manual drift.
 - Respect `prefers-reduced-motion` (block in `styles.css`).
 - i18n safety: only static dictionary strings may reach `innerHTML`; never pipe

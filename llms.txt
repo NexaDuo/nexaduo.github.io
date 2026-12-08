@@ -1,0 +1,33 @@
+# NexaDuo
+
+> NexaDuo é uma fábrica de software com agentes de IA, de Porto Alegre, RS (Brasil). Agentes constroem, o gate decide, um engenheiro sênior responde pela entrega. / NexaDuo is a software factory run by AI agents, based in Porto Alegre, Brazil. Agents build, gates decide, a senior engineer is accountable for the delivery.
+
+Fundador e engenheiro responsável: Alexandre Machado. Contato direto, sem formulário: contato@nexaduo.com. CNPJ 29.667.108/0001-14.
+
+## Como funciona / How it works
+
+Especificação escrita, agentes especialistas implementam, gates independentes avaliam (segurança @sec, revisão @rev, testes, CI), decisões de produto e de risco vão para o engenheiro sênior como issue no GitHub, e o CI publica depois que os gates passam. O deploy é feito por um agente com credencial de deploy.
+
+## Ofertas / Offers
+
+- A, construir o app ou produto: escopo fechado definido em conversa, entregue por agentes, com repositório e documentação do cliente. Sem preço de tabela.
+- B, instalar agentes e gates no time do cliente: harness, AGENTS.md, gates @sec e @rev, CI/CD e testes, no repositório do cliente.
+
+## Prova verificável / Verifiable proof (medido em 2026-12-08)
+
+- [Audio Blackbox na Google Play](https://play.google.com/store/apps/details?id=cc.machado.audioblackbox): do primeiro commit (2026-08-19) ao pedido de produção em 27 dias. [Repositório público](https://github.com/alexandre-machado/audio-blackbox).
+- [Vaelo na web](https://app.vaelo.club) e [na Google Play](https://play.google.com/store/apps/details?id=club.vaelo.android): primeiro commit em 2026-10-19. 2.752 de 2.937 commits na main têm o trailer Co-Authored-By de um agente (repositório privado).
+- [mARC, repositório público](https://github.com/NexaDuo/mARC): 218 PRs mergeados, gate obrigatório de @sec e @rev antes do merge. [PRs mergeados](https://github.com/NexaDuo/mARC/pulls?q=is%3Apr+is%3Amerged). Site: https://marc.nexaduo.com
+
+## Páginas / Pages
+
+- [Home (pt-BR)](https://nexaduo.com/)
+- [Home (English)](https://nexaduo.com/en/)
+- [Política de Privacidade](https://nexaduo.com/privacy-policy/)
+- [Termos de Uso](https://nexaduo.com/terms-of-service/)
+
+## Também no site / Also on the site
+
+- [Débora Whisper](https://github.com/alexandre-machado/debora-whisper): ditado por voz 100% local, open source.
+- [Artigos / Writing: dev.to](https://dev.to/alexandremachado) e [Medium](https://medium.com/@alexandre-machado)
+- [GitHub](https://github.com/NexaDuo) · [LinkedIn](https://www.linkedin.com/company/nexaduo)
