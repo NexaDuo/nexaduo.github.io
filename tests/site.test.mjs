@@ -585,10 +585,11 @@ const copy = await pos.evaluate(() => {
     return { pt: Object.values(dict.pt).join('\n'), en: Object.values(dict.en).join('\n') };
 });
 const staticText = rawHtml.replace(/<[^>]+>/g, ' ');
-assert(!/\blinha\b/i.test(copy.pt + staticText), 'No "linha" in PT copy (dictionary and static HTML)');
+const legalText = (await Promise.all(['/privacy-policy/', '/terms-of-service/'].map(async p => (await fetch(BASE + p)).text()))).join(' ').replace(/<[^>]+>/g, ' ');
+assert(!/\blinhas?\b/i.test(copy.pt + staticText + legalText), 'No "linha" or "linhas" in PT copy (dictionary, home HTML and legal pages)');
 assert(!/\b(the|our) line\b|production line/i.test(copy.en), 'No "the line" in EN copy');
 assert(!/nunca tem credencial|never holds production|no production access|sem acesso (a|à) produção/i.test(copy.pt + copy.en + staticText), 'No false "agent has no production credentials" claim');
-assert(/credencial de deploy/.test(copy.pt) && /deploy credentials/.test(copy.en), 'Deploy step states the agent holds deploy credentials (PT and EN)');
+assert(/credencial de deploy/.test(copy.pt) && /deploy credential/.test(copy.en), 'Deploy step states the agent holds deploy credentials (PT and EN)');
 assert(/issue no GitHub/.test(copy.pt) && /GitHub issue/.test(copy.en), 'Human decision step routes product and risk decisions via GitHub issue (PT and EN)');
 
 // Copy guards in both languages: no em/en dashes, no App Store claim (iOS is TestFlight only).

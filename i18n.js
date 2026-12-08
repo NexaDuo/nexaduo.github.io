@@ -113,7 +113,7 @@
             'how.step4.title': 'Decisão humana',
             'how.step4.desc': 'Decisões de produto e de risco vão para o engenheiro sênior responsável, como issue no GitHub.',
             'how.step5.title': 'Deploy',
-            'how.step5.desc': 'Com os gates aprovados, o CI publica. O deploy é feito por um agente com credencial de deploy.',
+            'how.step5.desc': 'Quando os gates aprovam, o CI publica automaticamente. Quem opera o deploy e tem a credencial de deploy é um agente.',
 
             // Home - proof
             'proof.title': 'Números que dá para conferir',
@@ -333,7 +333,7 @@
             'how.step4.title': 'Human decision',
             'how.step4.desc': 'Product and risk decisions go to the accountable senior engineer as a GitHub issue.',
             'how.step5.title': 'Deploy',
-            'how.step5.desc': 'Once the gates pass, CI ships it. The deploy is run by an agent holding deploy credentials.',
+            'how.step5.desc': 'When the gates pass, CI deploys automatically. The one who operates the deploy and holds the deploy credential is an agent.',
 
             // Home - proof
             'proof.title': 'Numbers you can check',
