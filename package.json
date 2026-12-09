@@ -1,7 +1,7 @@
 {
   "name": "nexaduo.github.io",
   "version": "1.0.0",
-  "description": "Site oficial da NexaDuo, uma empresa especializada em desenvolvimento de software, software factory agêntica: agentes constroem, gates decidem, um engenheiro sênior assina.",
+  "description": "Site oficial da NexaDuo, uma empresa especializada em desenvolvimento de software, software factory agêntica: agentes constroem, gates decidem, um engenheiro sênior responde pela entrega.",
   "main": "script.js",
   "directories": {
     "test": "tests"
