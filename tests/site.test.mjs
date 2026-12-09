@@ -207,7 +207,7 @@ assert(await productCard.locator('.product-card-media img').isVisible(), 'Produc
 assert(await productCard.locator('.project-tag').count() >= 1, 'Product tags present');
 assert(await productCard.locator('.product-links .btn').count() === 2, '2 product links (site + repo) present');
 assert(await desktop.locator('.product-card--lab').count() === 2, '2 open source and experiments cards present (Débora Whisper + Audio Blackbox)');
-assert(await desktop.locator('.pub-card').count() === 3, '3 technical publications present');
+assert(await desktop.locator('.pub-card').count() === 4, '4 technical publications present');
 assert(await desktop.locator('.pub-profile-link').count() === 3, '3 publication profile links (Medium, dev.to, LinkedIn) present');
 
 // Contact section
