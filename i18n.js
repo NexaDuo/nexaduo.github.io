@@ -169,6 +169,9 @@
             // Home - publications
             'pub.title': 'Publicações e artigos técnicos',
             'pub.desc': 'Artigos sobre arquitetura de agentes, engenharia de plataforma e sistemas em produção.',
+            'pub.item4.title': 'Dois apps na Google Play, construídos por um time de agentes de IA',
+            'pub.item4.date': 'Dez 2026',
+            'pub.item4.desc': 'Como o Audio Blackbox e o Vaelo chegaram à loja com o mARC: agentes constroem, gates de segurança e revisão barram o que não passa, e um engenheiro sênior responde pela entrega.',
             'pub.item1.title': 'I Gave Claude Code a Voice on My Windows Laptop. The Slowest Part Is the Voice.',
             'pub.item1.date': 'Out 2026',
             'pub.item1.desc': 'Análise de latência e arquitetura ao integrar síntese de voz neural local ao fluxo diário de engenharia com Claude Code no Windows.',
@@ -413,6 +416,9 @@
             // Home - publications
             'pub.title': 'Publications and technical writing',
             'pub.desc': 'Field notes on agentic architecture, platform engineering, and production systems.',
+            'pub.item4.title': 'Dois apps na Google Play, construídos por um time de agentes de IA',
+            'pub.item4.date': 'Dec 2026',
+            'pub.item4.desc': 'How Audio Blackbox and Vaelo reached the Play Store with mARC: agents build, security and review gates stop what fails, and a senior engineer is accountable for the delivery. Post in Portuguese.',
             'pub.item1.title': 'I Gave Claude Code a Voice on My Windows Laptop. The Slowest Part Is the Voice.',
             'pub.item1.date': 'Oct 2026',
             'pub.item1.desc': 'Latency and architecture breakdown of wiring local neural speech synthesis into a daily Claude Code engineering workflow on Windows.',
