@@ -156,7 +156,7 @@ assert(await desktop.locator('.telemetry-row').count() === 4, '4 architecture te
 assert(await desktop.locator('.hero-actions .btn-primary').isVisible(), 'Primary CTA visible');
 assert((await desktop.locator('.hero-actions .btn-primary').getAttribute('href')) === 'mailto:contato@nexaduo.com', 'Hero primary CTA is a direct mailto (no lead-capture form)');
 assert(await desktop.locator('form').count() === 0, 'No form on the home page');
-assert((await desktop.locator('.hero-title').innerText()).includes('engenheiro sênior assina'), 'Hero carries the thesis in PT');
+assert((await desktop.locator('.hero-title').innerText()).includes('engenheiro sênior responde pela entrega'), 'Hero carries the thesis in PT');
 assert(await desktop.locator('.hero-actions .btn-ghost').isVisible(), 'Secondary CTA visible');
 
 const heroAccent = desktop.locator('.hero-accent').first();
@@ -488,7 +488,7 @@ assert(htmlLang === 'en', `EN toggle navigates to /en/ (<html lang="${htmlLang}"
 firstLink = (await enPage.locator('.nav-menu .nav-link').first().textContent()).trim();
 assert(firstLink === 'How it works', `/en/ nav rendered in EN (first link "${firstLink}")`);
 const enTitle = await enPage.title();
-assert(enTitle === 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.', `/en/ <title> is EN ("${enTitle}")`);
+assert(enTitle === 'NexaDuo - Agents build. Gates decide. A senior engineer is accountable.', `/en/ <title> is EN ("${enTitle}")`);
 assert(await enPage.locator('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'true', 'EN selector marked active on /en/');
 await Promise.all([enPage.waitForURL(u => new URL(u).pathname === '/'), enPage.locator('.lang-btn[data-lang="pt"]').click()]);
 await enPage.waitForLoadState('networkidle');
@@ -517,7 +517,7 @@ await xxCtx.close();
 console.log('\n🏭 POSITIONING (software factory)');
 console.log('─'.repeat(40));
 
-const PT_TITLE = 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina';
+const PT_TITLE = 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior responde pela entrega';
 const posCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
 const pos = await posCtx.newPage();
 await pos.goto(BASE, { waitUntil: 'networkidle' });
@@ -533,7 +533,7 @@ for (const sel of ['meta[name="description"]', 'meta[property="og:description"]'
 assert(/twitter:card/.test(rawHtml), 'twitter:card meta present');
 
 assert(await pos.title() === PT_TITLE, 'PT <title> after i18n');
-assert(await pos.locator('#how .flow-step').count() === 5, 'Flow has 5 steps (spec, agent, gates, human sign-off, deploy)');
+assert(await pos.locator('#how .flow-step').count() === 5, 'Flow has 5 steps (spec, agent, gates, human decision, deploy)');
 assert(await pos.locator('#how .flow-step--gate .project-tag').count() === 4, 'Gate step lists @sec, @rev, tests, CI');
 assert(await pos.locator('#services .service-card').count() === 2, 'Two offers (A and B)');
 assert(await pos.locator('#proof .proof-row').count() === 4, 'Proof has 4 rows');
@@ -592,8 +592,8 @@ for (const lang of ['pt', 'en']) {
 }
 await pos.evaluate(() => window.NexaDuoI18n.setLanguage('en', false));
 const enDesc = await pos.locator('meta[name="description"]').getAttribute('content');
-assert(enDesc.startsWith('Agents build, gates decide, a senior engineer signs off.'), 'EN meta description carries the thesis');
-assert((await pos.locator('.hero-title').innerText()).includes('A senior engineer signs off'), 'Hero carries the thesis in EN');
+assert(enDesc.startsWith('Agents build, gates decide, a senior engineer is accountable.'), 'EN meta description carries the thesis');
+assert((await pos.locator('.hero-title').innerText()).includes('A senior engineer is accountable'), 'Hero carries the thesis in EN');
 assert((await pos.locator('meta[name="twitter:description"]').getAttribute('content')).startsWith('Software built by agents'), 'EN twitter description translated');
 await posCtx.close();
 
@@ -632,7 +632,7 @@ const enRaw = (await getText('/en/')).body;
 
 // Static English page: crawlers that do not run JS see English.
 assert(/<html lang="en" data-lang-fixed="en">/.test(enRaw), '/en/ declares lang="en" in static HTML');
-assert(enRaw.includes('<title data-i18n="meta.title">NexaDuo - Agents build. Gates decide. A senior engineer signs off.</title>'), '/en/ static <title> is English');
+assert(enRaw.includes('<title data-i18n="meta.title">NexaDuo - Agents build. Gates decide. A senior engineer is accountable.</title>'), '/en/ static <title> is English');
 assert(/How it works/.test(enRaw) && /Two ways to work with NexaDuo/.test(enRaw), '/en/ static body is English');
 assert(!/Duas formas de trabalhar|Perguntas frequentes/.test(enRaw), '/en/ static HTML has no PT body copy');
 assert(enRaw.includes('<link rel="canonical" href="https://nexaduo.com/en/">'), '/en/ canonical is self-referencing');

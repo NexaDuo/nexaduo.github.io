@@ -43,7 +43,7 @@
             'nav.how': 'Como funciona',
             'nav.offers': 'Ofertas',
             'nav.proof': 'Prova',
-            'footer.tagline': 'Agentes constroem, o gate decide, um engenheiro sênior assina.',
+            'footer.tagline': 'Agentes constroem, o gate decide, um engenheiro sênior responde pela entrega.',
             'footer.links': 'Links',
             'footer.privacy': 'Política de Privacidade',
             'footer.terms': 'Termos de Uso',
@@ -51,20 +51,20 @@
             'footer.copyright': '&copy; 2026 NexaDuo. Todos os direitos reservados.',
 
             // Home - meta
-            'meta.title': 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior assina',
-            'meta.description': 'Agentes constroem, o gate decide, um engenheiro sênior assina. Construímos seu app com um time de agentes de IA ou instalamos gates, CI e revisão no seu time.',
+            'meta.title': 'NexaDuo - Agentes constroem, o gate decide, um engenheiro sênior responde pela entrega',
+            'meta.description': 'Agentes constroem, o gate decide, um engenheiro sênior responde pela entrega. Construímos seu app com um time de agentes de IA ou instalamos gates, CI e revisão no seu time.',
             'og.description': 'Software feito por agentes, com gates de segurança e revisão e um engenheiro sênior responsável. Prova no ar: Vaelo, mARC e Audio Blackbox.',
             'og.image': 'https://nexaduo.com/assets/og-pt.png',
-            'og.image_alt': 'NexaDuo: Agentes constroem, o gate decide, um engenheiro sênior assina.',
+            'og.image_alt': 'NexaDuo: Agentes constroem, o gate decide, um engenheiro sênior responde pela entrega.',
             'meta.keywords': 'software factory, agentes de IA, desenvolvimento de software, engenharia de plataforma, gates de segurança, NexaDuo',
             'og.card1': 'Agentes constroem,',
             'og.card2': 'o gate decide,',
-            'og.card3': 'um engenheiro sênior assina.',
+            'og.card3': 'um engenheiro sênior responde pela entrega.',
             'og.card_sub': 'Fábrica de software com agentes de IA · Porto Alegre, RS',
 
             // Home - hero
             'hero.badge': 'Inovação &amp; Tecnologia',
-            'hero.title': 'Agentes constroem, <span class="hero-accent">o gate decide</span>, um engenheiro sênior assina.',
+            'hero.title': 'Agentes constroem, <span class="hero-accent">o gate decide</span>, um engenheiro sênior responde pela entrega.',
             'hero.cta_primary': 'Falar com o Alexandre',
             'hero.desc': 'A NexaDuo é uma fábrica de software com agentes de IA. Cada entrega passa por gates de segurança, revisão e testes, e um engenheiro sênior responde por ela.',
             'hero.cta_secondary': 'Como funciona',
@@ -105,7 +105,7 @@
             'service2.item1': 'Harness e AGENTS.md',
             'service2.item2': 'Gates @sec e @rev',
             'service2.item3': 'CI/CD e testes',
-            'service2.item4': 'Revisão e aprovação humana',
+            'service2.item4': 'Revisão por gates e decisões de risco com um responsável',
 
             // Home - how it works
             'how.title': 'Como funciona',
@@ -120,7 +120,7 @@
             'how.step4.title': 'Decisão humana',
             'how.step4.desc': 'Decisões de produto e de risco vão para o engenheiro sênior responsável, como issue no GitHub.',
             'how.step5.title': 'Deploy',
-            'how.step5.desc': 'Quando os gates aprovam, o CI publica automaticamente. Quem opera o deploy e tem a credencial de deploy é um agente.',
+            'how.step5.desc': 'Quando os gates aprovam, um agente com credencial de deploy publica pelo CI.',
 
             // Home - proof
             'proof.title': 'Números que dá para conferir',
@@ -287,7 +287,7 @@
             'nav.how': 'How it works',
             'nav.offers': 'Offers',
             'nav.proof': 'Proof',
-            'footer.tagline': 'Agents build. Gates decide. A senior engineer signs off.',
+            'footer.tagline': 'Agents build. Gates decide. A senior engineer is accountable.',
             'footer.links': 'Links',
             'footer.privacy': 'Privacy Policy',
             'footer.terms': 'Terms of Service',
@@ -295,20 +295,20 @@
             'footer.copyright': '&copy; 2026 NexaDuo. All rights reserved.',
 
             // Home - meta
-            'meta.title': 'NexaDuo - Agents build. Gates decide. A senior engineer signs off.',
-            'meta.description': 'Agents build, gates decide, a senior engineer signs off. We build your app with a team of AI agents, or install gates, CI and review in your team.',
+            'meta.title': 'NexaDuo - Agents build. Gates decide. A senior engineer is accountable.',
+            'meta.description': 'Agents build, gates decide, a senior engineer is accountable. We build your app with a team of AI agents, or install gates, CI and review in your team.',
             'og.description': 'Software built by agents, with security and review gates and an accountable senior engineer. Live proof: Vaelo, mARC and Audio Blackbox.',
             'og.image': 'https://nexaduo.com/assets/og-en.png',
-            'og.image_alt': 'NexaDuo: Agents build. Gates decide. A senior engineer signs off.',
+            'og.image_alt': 'NexaDuo: Agents build. Gates decide. A senior engineer is accountable.',
             'meta.keywords': 'software factory, AI agents, software development, platform engineering, security gates, NexaDuo',
             'og.card1': 'Agents build.',
             'og.card2': 'Gates decide.',
-            'og.card3': 'A senior engineer signs off.',
+            'og.card3': 'A senior engineer is accountable.',
             'og.card_sub': 'A software factory run by AI agents · Porto Alegre, Brazil',
 
             // Home - hero
             'hero.badge': 'Innovation &amp; Technology',
-            'hero.title': 'Agents build. <span class="hero-accent">Gates decide.</span> A senior engineer signs off.',
+            'hero.title': 'Agents build. <span class="hero-accent">Gates decide.</span> A senior engineer is accountable.',
             'hero.cta_primary': 'Talk to Alexandre',
             'hero.desc': 'NexaDuo is a software factory run by AI agents. Every delivery goes through security, review and test gates, and a senior engineer is accountable for it.',
             'hero.cta_secondary': 'How it works',
@@ -349,7 +349,7 @@
             'service2.item1': 'Harness and AGENTS.md',
             'service2.item2': '@sec and @rev gates',
             'service2.item3': 'CI/CD and tests',
-            'service2.item4': 'Human review and sign-off',
+            'service2.item4': 'Gate review, with a named owner for risk decisions',
 
             // Home - how it works
             'how.title': 'How it works',
@@ -364,7 +364,7 @@
             'how.step4.title': 'Human decision',
             'how.step4.desc': 'Product and risk decisions go to the accountable senior engineer as a GitHub issue.',
             'how.step5.title': 'Deploy',
-            'how.step5.desc': 'When the gates pass, CI deploys automatically. The one who operates the deploy and holds the deploy credential is an agent.',
+            'how.step5.desc': 'Once the gates pass, an agent with deploy credentials ships it through CI.',
 
             // Home - proof
             'proof.title': 'Numbers you can check',
