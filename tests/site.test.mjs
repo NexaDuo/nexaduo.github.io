@@ -195,7 +195,8 @@ assert(await featured.isVisible(), 'Featured product (Vaelo) is visible');
 assert(await featured.locator('.product-featured-screen').isVisible(), 'Vaelo app screenshot is visible');
 assert((await featured.locator('.product-name').textContent()).includes('Vaelo'), 'Featured product is Vaelo');
 assert((await featured.locator('a[href*="play.google.com/store/apps/details?id=club.vaelo.android"]').count()) === 1, 'Vaelo Google Play link present');
-assert(await featured.locator('.product-links .btn').count() === 3, '3 Vaelo links (app + Play + site) present');
+assert(await featured.locator('.product-links .btn').count() === 4, '4 Vaelo links (app + Play + App Store + site) present');
+assert((await featured.locator('a[href="https://apps.apple.com/br/app/vaelo/id6830326774"]').count()) === 1, 'Vaelo App Store link present');
 const featuredBox = await featured.boundingBox();
 assert(featuredBox.height < 640, `Featured product stays compact on desktop (${Math.round(featuredBox.height)}px)`);
 // Regression for #16: the secondary card must stay a compact horizontal row.
@@ -349,7 +350,7 @@ for (const sel of ['.product-featured', '.product-card', '.pub-card']) {
     const box = await mobile.locator(sel).first().boundingBox();
     assert(box.width <= 390, `${sel} does not overflow mobile viewport (${Math.round(box.width)}px)`);
 }
-assert(await mobile.locator('.product-featured .product-links .btn').count() === 3, '3 Vaelo links present on mobile');
+assert(await mobile.locator('.product-featured .product-links .btn').count() === 4, '4 Vaelo links present on mobile');
 
 await mobile.evaluate(async () => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
@@ -582,13 +583,14 @@ assert(!/nunca tem credencial|never holds production|no production access|sem ac
 assert(/credencial de deploy/.test(copy.pt) && /deploy credential/.test(copy.en), 'Deploy step states the agent holds deploy credentials (PT and EN)');
 assert(/issue no GitHub/.test(copy.pt) && /GitHub issue/.test(copy.en), 'Human decision step routes product and risk decisions via GitHub issue (PT and EN)');
 
-// Copy guards in both languages: no em/en dashes, no App Store claim (iOS is TestFlight only).
+// Copy guards in both languages: no em/en dashes; App Store is live, so the official link must be present.
 for (const lang of ['pt', 'en']) {
     await pos.evaluate(l => window.NexaDuoI18n.setLanguage(l, false), lang);
     const text = await pos.evaluate(() => document.body.innerText);
     const meta = await pos.evaluate(() => [...document.querySelectorAll('meta[content], img[alt]')].map(e => e.getAttribute('content') ?? e.getAttribute('alt')).join('\n') + '\n' + document.title);
     assert(!/[—–]/.test(text + meta), `No em/en dash in visible home copy and meta (${lang})`);
-    assert(!/app store/i.test(text + meta), `No App Store claim (${lang})`);
+    assert(/app store/i.test(text), `App Store is mentioned (${lang})`);
+    assert(!/iphone (em breve|soon)|em breve no iphone/i.test(text + meta), `No stale iPhone-soon copy (${lang})`);
 }
 await pos.evaluate(() => window.NexaDuoI18n.setLanguage('en', false));
 const enDesc = await pos.locator('meta[name="description"]').getAttribute('content');

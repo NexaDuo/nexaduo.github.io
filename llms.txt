@@ -16,7 +16,7 @@ Especificação escrita, agentes especialistas implementam, gates independentes 
 ## Prova verificável / Verifiable proof (medido em 2026-12-08)
 
 - [Audio Blackbox na Google Play](https://play.google.com/store/apps/details?id=cc.machado.audioblackbox): do primeiro commit (2026-08-19) ao pedido de produção em 27 dias. [Repositório público](https://github.com/alexandre-machado/audio-blackbox).
-- [Vaelo na web](https://app.vaelo.club) e [na Google Play](https://play.google.com/store/apps/details?id=club.vaelo.android): primeiro commit em 2026-10-19. 2.752 de 2.937 commits na main têm o trailer Co-Authored-By de um agente (repositório privado).
+- [Vaelo na web](https://app.vaelo.club), [na Google Play](https://play.google.com/store/apps/details?id=club.vaelo.android) e [na App Store](https://apps.apple.com/br/app/vaelo/id6830326774): primeiro commit em 2026-10-19. 2.752 de 2.937 commits na main têm o trailer Co-Authored-By de um agente (repositório privado).
 - [mARC, repositório público](https://github.com/NexaDuo/mARC): 218 PRs mergeados, gate obrigatório de @sec e @rev antes do merge. [PRs mergeados](https://github.com/NexaDuo/mARC/pulls?q=is%3Apr+is%3Amerged). Site: https://marc.nexaduo.com
 
 ## Páginas / Pages
